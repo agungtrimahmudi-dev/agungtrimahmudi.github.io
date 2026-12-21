@@ -1,474 +1,79 @@
-<!--
-  Portofolio — Agung Tri Mahmudi
-  n8n Automation Engineer | AI Workflow Integration
-
-  Satu halaman statis tanpa build step: markup di sini, tema di
-  assets/styles.css, konten dinamis dan perilaku di assets/app.js.
--->
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="color-scheme" content="dark light" />
-  <title>Agung Tri Mahmudi | n8n Automation Engineer | AI Workflow Integration</title>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Agung Tri Mahmudi — Workflow Automation &amp; AI Integration</title>
+    <meta
+      name="description"
+      content="Portofolio Agung Tri Mahmudi — Workflow Automation Engineer (n8n, Python, Integrasi AI/RAG). Studi kasus nyata, metrik terukur, dan arsip repositori GitHub."
+    />
+    <meta name="author" content="Agung Tri Mahmudi" />
+    <meta name="theme-color" content="#090D1F" />
+    <link rel="canonical" href="https://agungtrimahmudi.site/" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
-  <meta name="description" content="n8n Automation Engineer yang mengintegrasikan AI ke dalam workflow. Laporan bulanan rumah sakit dari 2 jam jadi 1 menit; jurnal siaga Basarnas berjalan sejak Juli 2025. Enam sistem otomatisasi, dari rumah sakit dan Basarnas sampai knowledge base berbasis AI (RAG)." />
-  <meta name="keywords" content="n8n Automation Engineer, AI Workflow Integration, n8n, Workflow Automation, RAG, LLM, Generative AI, Prompt Engineering, Google Apps Script, Automation Indonesia, Agung Tri Mahmudi" />
-  <meta name="author" content="Agung Tri Mahmudi" />
-  <meta name="robots" content="index, follow" />
-  <meta name="theme-color" content="#0E1117" />
-  <link rel="canonical" href="https://agungtrimahmudi.site/" />
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+    <!-- Open Graph -->
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://agungtrimahmudi.site/" />
+    <meta property="og:title" content="Agung Tri Mahmudi — Workflow Automation & AI Integration" />
+    <meta
+      property="og:description"
+      content="Membangun alur kerja otomatis yang mengganti pekerjaan manual berulang dengan sistem terukur: n8n, Python, bot operasional, dan integrasi AI/RAG."
+    />
+    <meta property="og:image" content="https://agungtrimahmudi.site/img/profile.jpg" />
 
-  <!-- Open Graph (Facebook, LinkedIn, WhatsApp) -->
-  <meta property="og:type" content="website" />
-  <meta property="og:site_name" content="Agung Tri Mahmudi Portfolio" />
-  <meta property="og:title" content="Agung Tri Mahmudi | n8n Automation Engineer | AI Workflow Integration" />
-  <meta property="og:description" content="Laporan bulanan rumah sakit dari 2 jam jadi 1 menit. Jurnal siaga Basarnas berjalan sejak Juli 2025. Enam sistem otomatisasi nyata, lengkap dengan masalah, keputusan, dan angkanya." />
-  <meta property="og:url" content="https://agungtrimahmudi.site/" />
-  <meta property="og:image" content="https://agungtrimahmudi.site/assets/img/profile.jpg" />
-  <meta property="og:image:alt" content="Foto Agung Tri Mahmudi, n8n Automation Engineer" />
-  <meta property="og:locale" content="id_ID" />
-  <meta property="og:locale:alternate" content="en_US" />
+    <!-- Twitter -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Agung Tri Mahmudi — Workflow Automation & AI Integration" />
+    <meta
+      name="twitter:description"
+      content="Portofolio dan studi kasus otomasi nyata oleh Agung Tri Mahmudi."
+    />
+    <meta name="twitter:image" content="https://agungtrimahmudi.site/img/profile.jpg" />
 
-  <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Agung Tri Mahmudi | n8n Automation Engineer | AI Workflow Integration" />
-  <meta name="twitter:description" content="Laporan bulanan rumah sakit dari 2 jam jadi 1 menit. Jurnal siaga Basarnas berjalan sejak Juli 2025. Enam sistem otomatisasi nyata, lengkap dengan masalah, keputusan, dan angkanya." />
-  <meta name="twitter:image" content="https://agungtrimahmudi.site/assets/img/profile.jpg" />
+    <!-- Fonts: Space Grotesk (Engineering Display) + DM Sans (Body) + IBM Plex Mono (Technical) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
 
-  <!-- Structured data schema.org Person -->
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "Person",
-    "name": "Agung Tri Mahmudi",
-    "jobTitle": "n8n Automation Engineer",
-    "description": "n8n Automation Engineer yang membangun sistem otomatisasi untuk mengambil alih pekerjaan berulang, menggabungkan logika workflow dengan AI.",
-    "url": "https://agungtrimahmudi.site/",
-    "image": "https://agungtrimahmudi.site/assets/img/profile.jpg",
-    "email": "mailto:agungtrimahmudi.it@gmail.com",
-    "knowsAbout": ["n8n", "Workflow Automation", "Generative AI", "LLM", "RAG", "Prompt Engineering", "Google Apps Script", "API Integration"],
-    "sameAs": [
-      "https://www.linkedin.com/in/agung-tri-mahmudi/",
-      "https://github.com/agungtrimahmudi-dev"
-    ]
-  }
-  </script>
-
-  <!-- Tema dipasang sebelum halaman digambar, supaya mode gelap tidak
-       berkedip putih sekejap saat memuat. -->
-  <script>
-    (function () {
-      try {
-        if (localStorage.getItem('theme') !== 'light') {
-          document.documentElement.classList.add('dark');
-        }
-      } catch (e) {
-        document.documentElement.classList.add('dark');
+    <!-- Structured Data -->
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "Person",
+        "name": "Agung Tri Mahmudi",
+        "jobTitle": "Workflow Automation & AI Integration Engineer",
+        "description": "Lulusan Teknik Informatika yang membangun workflow otomasi dan integrasi AI (n8n, Python, RAG) untuk mengganti pekerjaan manual yang lambat dan rawan salah.",
+        "url": "https://agungtrimahmudi.site/",
+        "image": "https://agungtrimahmudi.site/img/profile.jpg",
+        "email": "mailto:agungtrimahmudi.it@gmail.com",
+        "alumniOf": {
+          "@type": "CollegeOrUniversity",
+          "name": "Universitas Dayanu Ikhsanuddin"
+        },
+        "knowsAbout": [
+          "n8n",
+          "Workflow Automation",
+          "Python",
+          "RAG",
+          "LLM Integration",
+          "Google Apps Script",
+          "WhatsApp & Telegram Bots",
+          "Supabase"
+        ],
+        "sameAs": [
+          "https://www.linkedin.com/in/agung-tri-mahmudi/",
+          "https://github.com/agungtrimahmudi-dev"
+        ]
       }
-    })();
-  </script>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="assets/styles.css" />
-</head>
-
-<body>
-
-  <div class="progress" id="progress" aria-hidden="true"></div>
-
-  <!-- ============================ NAVBAR ============================ -->
-  <nav class="nav">
-    <div class="wrap nav__inner">
-      <a class="wordmark" href="#hero">Agung Tri Mahmudi</a>
-
-      <div class="nav__links">
-        <a class="nav__link" href="#about"          data-i18n="nav_about">Tentang</a>
-        <a class="nav__link" href="#projects"       data-i18n="nav_projects">Portofolio</a>
-        <a class="nav__link" href="#skills"         data-i18n="nav_skills">Keahlian</a>
-        <a class="nav__link" href="#repos"          data-i18n="nav_repos">Repositori</a>
-        <a class="nav__link" href="#certifications" data-i18n="nav_cert">Sertifikasi</a>
-        <a class="nav__link" href="#contact"        data-i18n="nav_contact">Kontak</a>
-      </div>
-
-      <div class="nav__tools">
-        <button class="icon-btn icon-btn--text" id="langToggle" aria-label="Ganti bahasa">
-          <span id="langLabel">EN</span>
-        </button>
-
-        <button class="icon-btn" id="themeToggle" aria-label="Ganti tema">
-          <svg class="icon-sun" fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path stroke-linecap="round" d="M12 2v2m0 16v2M4 12H2m20 0h-2m-2.5-7.5L16 6M6 18l1.5-1.5m10 0L19 18M6 6l1.5 1.5"/></svg>
-          <svg class="icon-moon" fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12.79A9 9 0 1111.21 3 7 7 0 0021 12.79z"/></svg>
-        </button>
-
-        <button class="icon-btn nav__toggle" id="menuBtn" aria-label="Menu" aria-expanded="false" aria-controls="mobileMenu">
-          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
-        </button>
-      </div>
-    </div>
-
-    <div class="wrap">
-      <div class="nav__mobile" id="mobileMenu">
-        <a href="#about"          data-i18n="nav_about">Tentang</a>
-        <a href="#projects"       data-i18n="nav_projects">Portofolio</a>
-        <a href="#skills"         data-i18n="nav_skills">Keahlian</a>
-        <a href="#repos"          data-i18n="nav_repos">Repositori</a>
-        <a href="#certifications" data-i18n="nav_cert">Sertifikasi</a>
-        <a href="#contact"        data-i18n="nav_contact">Kontak</a>
-      </div>
-    </div>
-  </nav>
-
-  <!-- ============================= HERO ============================= -->
-  <header class="hero" id="hero">
-    <div class="fog" aria-hidden="true"></div>
-    <div class="arcane" aria-hidden="true"></div>
-
-    <div class="wrap">
-      <div class="hero__grid">
-        <div class="reveal">
-          <span class="badge">
-            <span class="badge__dot" aria-hidden="true"></span>
-            <span data-i18n="hero_badge">Tersedia untuk proyek otomatisasi</span>
-          </span>
-
-          <h1 class="display display--xl hero__title">
-            <span class="hero__hello" data-i18n="hero_hello">Halo, saya</span>
-            Agung Tri Mahmudi
-          </h1>
-
-          <p class="hero__tagline">
-            n8n Automation Engineer <span aria-hidden="true">&bull;</span> AI Workflow Integration
-          </p>
-
-          <p class="lead hero__bio" data-i18n="hero_bio">
-            Saya membangun workflow yang mengurangi pekerjaan manual, menghubungkan data, dan menghasilkan output yang siap digunakan. Salah satu sistem yang saya bangun memangkas proses laporan dari 2 jam menjadi 1 menit.
-          </p>
-
-          <div class="hero__cta">
-            <a class="btn btn--primary" href="#projects" data-i18n="hero_cta1">Lihat Hasilnya</a>
-            <a class="btn btn--ghost"   href="#contact"  data-i18n="hero_cta2">Hubungi Saya</a>
-          </div>
-        </div>
-
-        <div class="reveal hero__portrait">
-          <div class="medallion">
-            <div class="arcane" aria-hidden="true"></div>
-            <span class="medallion__frame">
-              <img src="assets/img/profile.jpg" alt="Agung Tri Mahmudi"
-                   onerror="this.style.display='none'; this.nextElementSibling.style.display='grid';" />
-              <span class="medallion__fallback">ATM</span>
-            </span>
-          </div>
-        </div>
-      </div>
-
-      <!-- Setiap angka di sini menunjuk satu fakta yang bisa dibaca ulang di
-          kartu portofolio: 95% dari laporan RS, 2 klien (rumah sakit dan
-          Basarnas), 5 sistem yang benar-benar berjalan (kartu III adalah studi
-          kasus yang belum dipakai), dan Jurnal Siaga sejak Juli 2025. -->
-      <div class="stats reveal">
-        <div class="stat">
-          <div class="stat__num"><span class="stat-num" data-count="95">0</span>%</div>
-          <p class="stat__label" data-i18n="stat_time">Waktu Dihemat di Laporan RS</p>
-        </div>
-        <div class="stat">
-          <div class="stat__num"><span class="stat-num" data-count="2">0</span></div>
-          <p class="stat__label" data-i18n="stat_orgs">Klien Memakainya</p>
-        </div>
-        <div class="stat">
-          <div class="stat__num"><span class="stat-num" data-count="5">0</span></div>
-          <p class="stat__label" data-i18n="stat_systems">Sistem Berjalan</p>
-        </div>
-        <div class="stat">
-          <div class="stat__num" data-i18n="stat_uptime_val">1+</div>
-          <p class="stat__label" data-i18n="stat_uptime">Tahun di Produksi</p>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ============================ TENTANG =========================== -->
-  <section class="section" id="about">
-    <div class="wrap reveal">
-      <p class="kicker" data-i18n="about_kicker">Tentang Saya</p>
-      <h2 class="display display--lg" data-i18n="about_title">Berawal dari pekerjaan yang benar-benar perlu disederhanakan</h2>
-      <div class="rule" aria-hidden="true"><i></i></div>
-
-      <p class="prose" style="margin-top:1.6rem" data-i18n="about_body">
-        Saya mulai membangun otomatisasi dari kebutuhan yang saya temui langsung: menyatukan data, membuat laporan bulanan, mengisi jurnal, dan mengumpulkan informasi dari beberapa sumber.
-      </p>
-
-      <p class="prose" style="margin-top:1.1rem" data-i18n="about_body2">
-        Dari proses tersebut, saya mencari bagian yang bisa dibuat lebih singkat dan mudah dijalankan. Beberapa sistem kemudian digunakan secara rutin oleh klien, sementara lainnya saya jalankan sendiri untuk kebutuhan sehari-hari dan pengembangan ide baru.
-      </p>
-
-      <p class="prose" style="margin-top:1.1rem" data-i18n="about_body3">
-        Saya menyukai solusi yang sederhana, jelas hasilnya, dan tetap mudah digunakan setelah selesai dibangun.
-      </p>
-    </div>
-  </section>
-
-  <!-- =========================== PORTOFOLIO ========================= -->
-  <section class="section section--alt" id="projects">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <p class="kicker" data-i18n="proj_kicker">Portofolio</p>
-        <h2 class="display display--lg" data-i18n="proj_title">Sistem yang telah saya bangun</h2>
-        <div class="rule" aria-hidden="true"><i></i></div>
-        <p class="lead" data-i18n="proj_sub">Beberapa sistem otomatisasi untuk kebutuhan operasional, penggunaan pribadi, dan studi kasus. Buka setiap proyek untuk melihat masalah, alur kerja, teknologi, dan hasilnya.</p>
-      </div>
-
-      <div class="grid grid--2" id="projectGrid" style="margin-top:3rem"></div>
-    </div>
-  </section>
-
-  <!-- =========================== CARA KERJA =========================
-       Empat kebiasaan yang bukti pendukungnya sudah ada di narasi proyek
-       di atas. Sengaja tidak masuk navigasi: seksi ini dibaca berurutan
-       setelah portofolio, bukan dituju langsung.
-       ================================================================ -->
-  <section class="section" id="how">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <p class="kicker" data-i18n="how_kicker">Cara Kerja</p>
-        <h2 class="display display--lg" data-i18n="how_title">Dari proses manual ke workflow yang siap digunakan</h2>
-        <div class="rule" aria-hidden="true"><i></i></div>
-        <p class="lead" data-i18n="how_sub">Setiap proyek saya kerjakan melalui empat tahap sederhana.</p>
-      </div>
-
-      <div class="grid grid--4" style="margin-top:3rem">
-        <div class="tile reveal">
-          <span class="tile__icon"><i data-lucide="map"></i></span>
-          <h3 data-i18n="how_s1_t">Pahami proses</h3>
-          <p data-i18n="how_s1_b">Saya melihat bagaimana pekerjaan dilakukan, data apa yang digunakan, dan hasil apa yang dibutuhkan.</p>
-        </div>
-        <div class="tile reveal">
-          <span class="tile__icon"><i data-lucide="ruler"></i></span>
-          <h3 data-i18n="how_s2_t">Tentukan alur</h3>
-          <p data-i18n="how_s2_b">Saya menyusun langkah kerja, aturan, dan kemungkinan kendala sebelum mulai membangun.</p>
-        </div>
-        <div class="tile reveal">
-          <span class="tile__icon"><i data-lucide="link"></i></span>
-          <h3 data-i18n="how_s3_t">Bangun dan uji</h3>
-          <p data-i18n="how_s3_b">Workflow diuji menggunakan data yang sesuai dengan penggunaan sebenarnya sampai hasilnya konsisten.</p>
-        </div>
-        <div class="tile reveal">
-          <span class="tile__icon"><i data-lucide="key"></i></span>
-          <h3 data-i18n="how_s4_t">Siapkan untuk penggunaan rutin</h3>
-          <p data-i18n="how_s4_b">Sistem dibuat agar mudah dijalankan dan tidak membutuhkan bantuan saya untuk setiap proses.</p>
-        </div>
-      </div>
-
-      <div class="reveal" style="margin-top:3.5rem; text-align:center">
-        <p class="lead" style="max-width:34rem; margin-inline:auto" data-i18n="mid_cta">Ada pekerjaan berulang yang ingin disederhanakan?</p>
-        <a class="btn btn--primary" href="#contact" style="margin-top:1.4rem" data-i18n="mid_cta_btn">Ceritakan Prosesnya</a>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ KEAHLIAN ========================== -->
-  <section class="section section--alt" id="skills">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <p class="kicker" data-i18n="skill_kicker">Keahlian</p>
-        <h2 class="display display--lg" data-i18n="skill_title">Teknologi yang saya gunakan</h2>
-        <div class="rule" aria-hidden="true"><i></i></div>
-        <p class="lead" data-i18n="skill_sub">n8n adalah platform utama saya untuk menghubungkan aplikasi, memproses data, dan menjalankan workflow. Python, JavaScript, API, dan AI digunakan sesuai kebutuhan setiap proyek.</p>
-      </div>
-
-      <div id="skillGrid" style="margin-top:3rem"></div>
-    </div>
-  </section>
-
-  <!-- =========================== REPOSITORI =========================
-       Daftar diambil langsung dari GitHub REST API saat halaman dimuat,
-       jadi repo baru muncul tanpa mengubah berkas ini. Kartu cerita di
-       seksi Portofolio tetap ditulis manual karena butuh narasi
-       Masalah/Solusi/Hasil yang tidak ada di deskripsi repo.
-       ================================================================ -->
-  <section class="section" id="repos">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <p class="kicker" data-i18n="repo_kicker">Repositori</p>
-        <h2 class="display display--lg" data-i18n="repo_title">Repositori publik</h2>
-        <div class="rule" aria-hidden="true"><i></i></div>
-        <p class="lead" data-i18n="repo_sub">Daftar proyek dan eksperimen yang diambil langsung dari GitHub.</p>
-      </div>
-
-      <div class="grid grid--3" id="repoGrid" style="margin-top:3rem">
-        <p class="muted" data-i18n="repo_loading">Memuat daftar repository…</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- ========================== SERTIFIKASI ========================= -->
-  <section class="section section--alt" id="certifications">
-    <div class="wrap">
-      <div class="section__head reveal">
-        <p class="kicker" data-i18n="cert_kicker">Sertifikasi</p>
-        <h2 class="display display--lg" data-i18n="cert_title">Kursus yang telah diselesaikan</h2>
-        <div class="rule" aria-hidden="true"><i></i></div>
-        <p class="lead" data-i18n="cert_sub">Pelatihan yang saya selesaikan di bidang otomatisasi, AI, analisis data, dan keamanan siber.</p>
-      </div>
-
-      <div class="grid grid--3" style="margin-top:3rem">
-        <div class="tile cert reveal">
-          <span class="seal"><i data-lucide="award"></i></span>
-          <div>
-            <h3>n8n: No Code AI Agent Builder</h3>
-            <p>Simplilearn &middot; 2026</p>
-          </div>
-        </div>
-        <div class="tile cert reveal">
-          <span class="seal"><i data-lucide="award"></i></span>
-          <div>
-            <h3>Introduction to Prompt Engineering</h3>
-            <p>Simplilearn &middot; 2026</p>
-          </div>
-        </div>
-        <div class="tile cert reveal">
-          <span class="seal"><i data-lucide="award"></i></span>
-          <div>
-            <h3>Critical Thinking in the Age of AI</h3>
-            <p>HP LIFE &middot; 2026</p>
-          </div>
-        </div>
-        <div class="tile cert reveal">
-          <span class="seal"><i data-lucide="award"></i></span>
-          <div>
-            <h3>AI for Business Professionals</h3>
-            <p>HP LIFE &middot; 2026</p>
-          </div>
-        </div>
-        <div class="tile cert reveal">
-          <span class="seal"><i data-lucide="award"></i></span>
-          <div>
-            <h3>Data Science and Analytics</h3>
-            <p>HP LIFE &middot; 2026</p>
-          </div>
-        </div>
-        <div class="tile cert reveal">
-          <span class="seal"><i data-lucide="award"></i></span>
-          <div>
-            <h3>Introduction to Cybersecurity</h3>
-            <p>HP LIFE &middot; 2026</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============================ KONTAK ============================ -->
-  <section class="section" id="contact">
-    <div class="wrap--mid contact__grid">
-
-      <div class="reveal">
-        <p class="kicker" data-i18n="contact_kicker">Kontak</p>
-        <h2 class="display display--lg" data-i18n="contact_title">Punya proses yang ingin disederhanakan?</h2>
-        <div class="rule" aria-hidden="true"><i></i></div>
-        <p class="lead" style="margin-top:1.4rem" data-i18n="contact_sub">Ceritakan pekerjaan yang masih dilakukan berulang, aplikasi yang digunakan, dan hasil yang dibutuhkan. Saya akan membantu menilai pendekatan yang paling sesuai.</p>
-
-        <div class="contact-list">
-          <a class="contact-item" href="mailto:agungtrimahmudi.it@gmail.com">
-            <span class="contact-item__icon">
-              <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>
-            </span>
-            <span>agungtrimahmudi.it@gmail.com</span>
-          </a>
-
-          <a class="contact-item" href="https://wa.me/6285174102020" target="_blank" rel="noopener">
-            <span class="contact-item__icon">
-              <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3.4 3.4 0 0 0-1 2.5 6 6 0 0 0 1.2 3.1 13.6 13.6 0 0 0 5.3 4.7c2 .8 2 .5 2.4.5a3 3 0 0 0 2-1.4c.2-.5.2-1 .2-1.1l-.5-.3zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2z"/></svg>
-            </span>
-            <span>+62 851-7410-2020</span>
-          </a>
-
-          <a class="contact-item" href="https://www.linkedin.com/in/agung-tri-mahmudi/" target="_blank" rel="noopener">
-            <span class="contact-item__icon">
-              <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05a4.2 4.2 0 0 1 3.8-2.1c4 0 4.75 2.6 4.75 6V21H17v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9z"/></svg>
-            </span>
-            <span>linkedin.com/in/agung-tri-mahmudi</span>
-          </a>
-
-          <a class="contact-item" href="https://github.com/agungtrimahmudi-dev" target="_blank" rel="noopener">
-            <span class="contact-item__icon">
-              <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-            </span>
-            <span>agungtrimahmudi-dev</span>
-          </a>
-        </div>
-      </div>
-
-      <form class="form reveal" id="contactForm" action="https://formspree.io/f/mgognopa" method="POST">
-        <div class="field">
-          <label for="fName" data-i18n="form_name">Nama</label>
-          <input id="fName" name="name" type="text" required autocomplete="name"
-                 data-i18n-ph="form_name_ph" placeholder="Nama Anda" />
-        </div>
-        <div class="field">
-          <label for="fEmail" data-i18n="form_email">Email</label>
-          <input id="fEmail" name="email" type="email" required autocomplete="email"
-                 data-i18n-ph="form_email_ph" placeholder="email@contoh.com" />
-        </div>
-        <div class="field">
-          <label for="fMsg" data-i18n="form_msg">Pesan</label>
-          <textarea id="fMsg" name="message" rows="4" required autocomplete="off"
-                    data-i18n-ph="form_msg_ph" placeholder="Ceritakan proses yang ingin diotomatisasi…"></textarea>
-        </div>
-        <button class="btn btn--primary" type="submit" data-i18n="form_send">Kirim Pesan</button>
-        <p class="form__status" id="formStatus" role="status" aria-live="polite" hidden></p>
-      </form>
-    </div>
-  </section>
-
-  <!-- ============================ FOOTER ============================ -->
-  <footer class="footer">
-    <div class="wrap footer__inner">
-      <p>&copy; <span id="year">2026</span> Agung Tri Mahmudi. <span data-i18n="footer_rights">Dibuat dengan HTML, CSS, JavaScript, dan kopi.</span></p>
-      <div class="footer__social">
-        <a class="icon-btn" href="https://www.linkedin.com/in/agung-tri-mahmudi/" target="_blank" rel="noopener" aria-label="LinkedIn">
-          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.98 3.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5zM3 9h4v12H3zM9 9h3.8v1.7h.05a4.2 4.2 0 0 1 3.8-2.1c4 0 4.75 2.6 4.75 6V21H17v-5.3c0-1.3 0-2.9-1.8-2.9s-2 1.4-2 2.8V21H9z"/></svg>
-        </a>
-        <a class="icon-btn" href="https://github.com/agungtrimahmudi-dev" target="_blank" rel="noopener" aria-label="GitHub">
-          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-        </a>
-        <a class="icon-btn" href="https://wa.me/6285174102020" target="_blank" rel="noopener" aria-label="WhatsApp">
-          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-1s-.5-.2-.7.1-.8 1-1 1.2-.4.2-.7.1a8 8 0 0 1-2.4-1.5 9 9 0 0 1-1.6-2c-.2-.3 0-.5.1-.6l.5-.6.3-.5v-.5l-1-2.3c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4a3.4 3.4 0 0 0-1 2.5 6 6 0 0 0 1.2 3.1 13.6 13.6 0 0 0 5.3 4.7c2 .8 2 .5 2.4.5a3 3 0 0 0 2-1.4c.2-.5.2-1 .2-1.1l-.5-.3zM12 2a10 10 0 0 0-8.5 15.3L2 22l4.8-1.4A10 10 0 1 0 12 2z"/></svg>
-        </a>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ======================== MODAL PROYEK ========================== -->
-  <div class="modal" id="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
-    <div class="modal__panel">
-      <div class="modal__head">
-        <div>
-          <span class="seal" id="modalSeal"></span>
-          <h3 class="modal__title" id="modalTitle"></h3>
-        </div>
-        <button class="icon-btn" id="modalClose" aria-label="Tutup" data-i18n-label="modal_close">
-          <svg fill="none" stroke="currentColor" stroke-width="1.6" viewBox="0 0 24 24" aria-hidden="true"><path stroke-linecap="round" d="M6 6l12 12M18 6L6 18"/></svg>
-        </button>
-      </div>
-
-      <div class="modal__body" id="modalBody"></div>
-
-      <div class="modal__foot">
-        <div class="tags" id="modalTags"></div>
-        <a class="link-arrow" id="modalGithub" href="https://github.com/agungtrimahmudi-dev" target="_blank" rel="noopener">
-          <svg fill="currentColor" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.9-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.26-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.39.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.69-4.57 4.94.36.31.68.92.68 1.85v2.74c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
-          <span data-i18n="modal_doc">Lihat dokumentasi teknis</span>
-        </a>
-      </div>
-    </div>
-  </div>
-
-  <script defer src="https://unpkg.com/lucide@1.27.0/dist/umd/lucide.min.js"></script>
-  <script defer src="assets/app.js"></script>
-</body>
+    </script>
+  </head>
+  <body class="text-[#F4F8FF] antialiased selection:bg-[#F5B971]/35 selection:text-white">
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
 </html>
