@@ -2,8 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 
 /**
  * Flip to `false` to use static high-res JPG frames everywhere.
- * Automatically falls back to crisp JPG on mobile (< 768px / touch) to prevent
- * dual-720p video decoding, excessive zoom blur, and scroll flicker.
+ * Automatically falls back to crisp JPG on reduced-motion, explicit Data Saver,
+ * or if a clip fails to load. Plays strictly the dominant visible scene video at a time.
  */
 const ENABLE_FLOW_VIDEOS = true;
 
@@ -90,20 +90,41 @@ export const SceneStage: React.FC<SceneStageProps> = ({ reducedMotion, layoutKey
   const boundsRef = useRef<CachedBounds[]>(SCENES.map(() => ({ ranges: [] })));
   const metricsRef = useRef({ maxScroll: 1, winH: 800, winW: 1280 });
   const smoothScrollRef = useRef(0);
+  const primaryIdxRef = useRef(0);
   const [videoFailed, setVideoFailed] = useState<Record<string, boolean>>({});
-  const [allowVideo, setAllowVideo] = useState(false);
+  const [allowVideo, setAllowVideo] = useState(ENABLE_FLOW_VIDEOS);
+  const [isMobile, setIsMobile] = useState(false);
 
-  // Enable MP4 streaming only on desktop fine-pointer devices (>= 768px)
+  // Enable Flow videos on desktop AND mobile (skip only on reduced-motion or explicit Data Saver)
   useEffect(() => {
     const check = () => {
-      const wide = window.matchMedia('(min-width: 768px)').matches;
-      const fine = window.matchMedia('(pointer: fine)').matches;
-      setAllowVideo(ENABLE_FLOW_VIDEOS && wide && fine && !reducedMotion);
+      const mobile = !window.matchMedia('(min-width: 768px)').matches;
+      setIsMobile(mobile);
+      const conn = (navigator as Navigator & { connection?: { saveData?: boolean } }).connection;
+      const saveData = Boolean(conn?.saveData);
+      setAllowVideo(ENABLE_FLOW_VIDEOS && !reducedMotion && !saveData);
     };
     check();
     window.addEventListener('resize', check, { passive: true });
     return () => window.removeEventListener('resize', check);
   }, [reducedMotion]);
+
+  // Fallback unlock for strict mobile browsers that defer autoplay until first gesture
+  useEffect(() => {
+    if (!allowVideo) return;
+    const unlock = () => {
+      const active = mediaRefs.current[primaryIdxRef.current];
+      if (active instanceof HTMLVideoElement && active.paused) {
+        active.play().catch(() => {});
+      }
+    };
+    window.addEventListener('touchstart', unlock, { passive: true, once: true });
+    window.addEventListener('pointerdown', unlock, { passive: true, once: true });
+    return () => {
+      window.removeEventListener('touchstart', unlock);
+      window.removeEventListener('pointerdown', unlock);
+    };
+  }, [allowVideo]);
 
   // Measure section bounds ONLY on mount, real resize, or filter change — NEVER inside rAF!
   useEffect(() => {
@@ -192,6 +213,7 @@ export const SceneStage: React.FC<SceneStageProps> = ({ reducedMotion, layoutKey
         .map((w, i) => ({ i, op: w / sum }))
         .sort((a, b) => b.op - a.op);
       const primaryIdx = ranked[0]?.i ?? 0;
+      primaryIdxRef.current = primaryIdx;
 
       SCENES.forEach((sc, i) => {
         const layer = layerRefs.current[i];
@@ -212,10 +234,12 @@ export const SceneStage: React.FC<SceneStageProps> = ({ reducedMotion, layoutKey
           }
         }
 
-        if (visible && !reducedMotion) {
+        if (visible && !reducedMotion && !isMobile) {
           const localProgress = Math.min(Math.max((s - sc.at) / Math.max(sc.span, 0.05), -1), 1);
-          const zoom = 1.02 + (localProgress + 1) * 0.016; // gentle 1.02 → 1.05, zero zoom blur
+          const zoom = 1.02 + (localProgress + 1) * 0.016; // gentle 1.02 → 1.05 on desktop only
           media.style.transform = `scale(${zoom.toFixed(3)})`;
+        } else if (visible && isMobile) {
+          media.style.transform = 'none';
         }
       });
 
@@ -224,7 +248,7 @@ export const SceneStage: React.FC<SceneStageProps> = ({ reducedMotion, layoutKey
 
     raf = requestAnimationFrame(render);
     return () => cancelAnimationFrame(raf);
-  }, [reducedMotion, allowVideo]);
+  }, [reducedMotion, allowVideo, isMobile]);
 
   return (
     <div
