@@ -1,6 +1,0 @@
-# robots.txt — Agung Tri Mahmudi Portfolio
-
-User-agent: *
-Allow: /
-
-Sitemap: https://agungtrimahmudi.site/sitemap.xml
