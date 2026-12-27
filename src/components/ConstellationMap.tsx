@@ -1,18 +1,54 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkle } from '@phosphor-icons/react';
 import { CONSTELLATIONS, UI_COPY } from '../data/profile';
-import type { Lang } from '../data/profile';
+import type { ConstellationNode, Lang } from '../data/profile';
 
 interface ConstellationMapProps {
   lang: Lang;
 }
+
+const SkillGroupGrid: React.FC<{
+  nodes: ConstellationNode[];
+  lang: Lang;
+  activeId: string;
+  onSelect: (id: string) => void;
+  muted?: boolean;
+}> = ({ nodes, lang, activeId, onSelect, muted = false }) => (
+  <div className={`grid grid-cols-1 sm:grid-cols-2 ${muted ? 'lg:grid-cols-3' : 'lg:grid-cols-5'} gap-3`}>
+    {nodes.map((cat) => {
+      const isActive = cat.id === activeId;
+      return (
+        <button
+          key={cat.id}
+          type="button"
+          onClick={() => onSelect(cat.id)}
+          className={`text-left surface-panel rounded-2xl p-4 transition cursor-pointer ${
+            isActive ? 'border-[#F5B971]/70 bg-[#131A35]/90' : 'hover:border-white/30'
+          } ${muted && !isActive ? 'opacity-90' : ''}`}
+        >
+          <div className="flex items-center justify-between gap-2 mb-2">
+            <h3 className={`font-display font-semibold text-white ${muted ? 'text-sm' : 'text-base'}`}>
+              {cat.label[lang]}
+            </h3>
+            {isActive && <span className="h-2 w-2 rounded-full bg-[#F5B971]" />}
+          </div>
+          <p className="text-xs leading-relaxed text-[#B9C4DA]">
+            {cat.skills.slice(0, 3).join(' · ')}
+          </p>
+        </button>
+      );
+    })}
+  </div>
+);
 
 export const ConstellationMap: React.FC<ConstellationMapProps> = ({ lang }) => {
   const [activeId, setActiveId] = useState<string>('automation');
   const active = CONSTELLATIONS.find((n) => n.id === activeId) || CONSTELLATIONS[0];
   const connectedIds = new Set(active.connections);
   const copy = UI_COPY[lang].skills;
+  const coreNodes = useMemo(() => CONSTELLATIONS.filter((n) => n.group === 'core'), []);
+  const usedNodes = useMemo(() => CONSTELLATIONS.filter((n) => n.group === 'used'), []);
 
   const edges: [typeof active, typeof active][] = [];
   const seen = new Set<string>();
@@ -30,31 +66,31 @@ export const ConstellationMap: React.FC<ConstellationMapProps> = ({ lang }) => {
 
   return (
     <div className="space-y-8">
-      {/* Immediately scannable skill matrix — recruiters see every core tool in 1 second */}
-      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {CONSTELLATIONS.map((cat) => {
-          const isActive = cat.id === active.id;
-          return (
-            <button
-              key={cat.id}
-              type="button"
-              onClick={() => setActiveId(cat.id)}
-              className={`text-left surface-panel rounded-2xl p-4 transition cursor-pointer ${
-                isActive ? 'border-[#F5B971]/70 bg-[#131A35]/90' : 'hover:border-white/30'
-              }`}
-            >
-              <div className="flex items-center justify-between gap-2 mb-2">
-                <h3 className="font-display text-base font-semibold text-white">
-                  {cat.label[lang]}
-                </h3>
-                {isActive && <span className="h-2 w-2 rounded-full bg-[#F5B971]" />}
-              </div>
-              <p className="text-xs leading-relaxed text-[#B9C4DA]">
-                {cat.skills.slice(0, 3).join(' · ')}
-              </p>
-            </button>
-          );
-        })}
+      <div className="space-y-3">
+        <div>
+          <h3 className="font-tech text-xs uppercase tracking-[0.16em] text-[#F5B971]">{copy.coreTitle}</h3>
+          <p className="mt-1 text-sm text-[#D5DCEE]">{copy.coreHint}</p>
+        </div>
+        <SkillGroupGrid
+          nodes={coreNodes}
+          lang={lang}
+          activeId={active.id}
+          onSelect={setActiveId}
+        />
+      </div>
+
+      <div className="space-y-3">
+        <div>
+          <h3 className="font-tech text-xs uppercase tracking-[0.16em] text-[#B9C4DA]">{copy.usedTitle}</h3>
+          <p className="mt-1 text-sm text-[#B9C4DA]">{copy.usedHint}</p>
+        </div>
+        <SkillGroupGrid
+          nodes={usedNodes}
+          lang={lang}
+          activeId={active.id}
+          onSelect={setActiveId}
+          muted
+        />
       </div>
 
       {/* Interactive Constellation Map + Detail Panel */}
@@ -81,6 +117,7 @@ export const ConstellationMap: React.FC<ConstellationMapProps> = ({ lang }) => {
             {CONSTELLATIONS.map((node) => {
               const isActive = node.id === active.id;
               const isConn = connectedIds.has(node.id);
+              const isUsed = node.group === 'used';
               return (
                 <g
                   key={node.id}
@@ -102,22 +139,22 @@ export const ConstellationMap: React.FC<ConstellationMapProps> = ({ lang }) => {
                     cy={node.y}
                     r={isActive ? node.size * 0.45 : isConn ? node.size * 0.28 : node.size * 0.18}
                     fill={isActive ? '#F5B971' : '#F4F8FF'}
-                    opacity={isActive ? 0.22 : isConn ? 0.1 : 0.06}
+                    opacity={isActive ? 0.22 : isConn ? 0.1 : isUsed ? 0.04 : 0.06}
                     className="transition-all duration-300"
                   />
                   <circle
                     cx={node.x}
                     cy={node.y}
-                    r={isActive ? 2.1 : isConn ? 1.5 : 1.15}
-                    fill={isActive ? '#F5B971' : isConn ? '#FBE0BC' : '#D5DCEE'}
+                    r={isActive ? 2.1 : isConn ? 1.5 : isUsed ? 0.95 : 1.15}
+                    fill={isActive ? '#F5B971' : isConn ? '#FBE0BC' : isUsed ? '#9AA6BF' : '#D5DCEE'}
                   />
                   <circle cx={node.x} cy={node.y} r="6.5" fill="transparent" />
                   <text
                     x={node.x}
                     y={node.y + (node.y > 68 ? 5.8 : 5.0)}
                     textAnchor="middle"
-                    fill={isActive ? '#FBE0BC' : isConn ? '#F4F8FF' : '#B9C4DA'}
-                    fontSize={isActive ? '3.1' : '2.75'}
+                    fill={isActive ? '#FBE0BC' : isConn ? '#F4F8FF' : isUsed ? '#9AA6BF' : '#B9C4DA'}
+                    fontSize={isActive ? '3.1' : isUsed ? '2.45' : '2.75'}
                     fontWeight={isActive ? '600' : '400'}
                     fontFamily="DM Sans, sans-serif"
                   >
@@ -146,7 +183,7 @@ export const ConstellationMap: React.FC<ConstellationMapProps> = ({ lang }) => {
                 </span>
                 <div>
                   <div className="font-tech text-[11px] uppercase tracking-[0.16em] text-[#F5B971]">
-                    {copy.nodeLabel}
+                    {active.group === 'core' ? copy.coreTitle : copy.usedTitle}
                   </div>
                   <h3 className="font-display text-2xl sm:text-3xl text-white font-semibold leading-tight">
                     {active.label[lang]}

@@ -26,13 +26,20 @@ export interface ProjectItem {
   category: Exclude<ProjectCategory, 'all'>;
   github: string;
   badge: { id: string; en: string };
-  metric: { value: string; label: { id: string; en: string } };
+  metric: { value: string; valueEn?: string; label: { id: string; en: string } };
   tags: string[];
   visual: ProjectVisualSpec;
   copy: {
     id: { title: string; hook: string; sections: ProjectSection[] };
     en: { title: string; hook: string; sections: ProjectSection[] };
   };
+}
+
+export interface ServiceItem {
+  id: string;
+  projectId: string;
+  title: { id: string; en: string };
+  outcome: { id: string; en: string };
 }
 
 export interface StationItem {
@@ -57,6 +64,7 @@ export interface ConstellationNode {
   description: { id: string; en: string };
   skills: string[];
   connections: string[];
+  group: 'core' | 'used';
 }
 
 export interface CertItem {
@@ -268,6 +276,7 @@ export const CONSTELLATIONS: ConstellationNode[] = [
     },
     skills: ['n8n (Self-Hosted & Cloud)', 'n8n Workflow SDK', 'Webhooks', 'Cron / Task Scheduler', 'Idempotent Design'],
     connections: ['ai', 'backend', 'bots', 'google'],
+    group: 'core',
   },
   {
     id: 'ai',
@@ -282,6 +291,7 @@ export const CONSTELLATIONS: ConstellationNode[] = [
     },
     skills: ['Gemini API', 'RAG (JSON Embeddings)', 'Prompt Engineering', 'QC-First LLM Gating', 'Glossary Enforcement'],
     connections: ['automation', 'data', 'backend'],
+    group: 'core',
   },
   {
     id: 'backend',
@@ -294,8 +304,9 @@ export const CONSTELLATIONS: ConstellationNode[] = [
       id: 'Skrip deterministik, API ringan, dan layanan backend yang mudah diuji secara offline sebelum dijalankan rutin.',
       en: 'Deterministic scripts, lightweight APIs, and backend services built to be testable offline before routine execution.',
     },
-    skills: ['Python 3', 'FastAPI', 'Node.js', 'REST / OpenAPI', 'pytest & Offline Fixtures'],
+    skills: ['Python 3', 'pytest & Offline Fixtures', 'REST / OpenAPI', 'FastAPI', 'Node.js'],
     connections: ['automation', 'ai', 'infra', 'bots'],
+    group: 'core',
   },
   {
     id: 'bots',
@@ -310,6 +321,7 @@ export const CONSTELLATIONS: ConstellationNode[] = [
     },
     skills: ['Telegram Bot API', 'WhatsApp (Baileys)', 'Outbox Queues', 'JID Normalisation', 'MD5 Media Verification'],
     connections: ['automation', 'backend', 'infra'],
+    group: 'core',
   },
   {
     id: 'google',
@@ -324,6 +336,7 @@ export const CONSTELLATIONS: ConstellationNode[] = [
     },
     skills: ['Google Apps Script', 'Sheets & Drive API', 'Docs & Slides API', 'Gmail / SMTP', 'AppSheet'],
     connections: ['automation', 'data', 'web'],
+    group: 'core',
   },
   {
     id: 'data',
@@ -338,6 +351,7 @@ export const CONSTELLATIONS: ConstellationNode[] = [
     },
     skills: ['ETL & Normalization', 'python-docx / PDF', 'YouTube Data API', 'Playwright / Scraping', 'YAML + Corpus Design'],
     connections: ['ai', 'google'],
+    group: 'used',
   },
   {
     id: 'infra',
@@ -352,6 +366,7 @@ export const CONSTELLATIONS: ConstellationNode[] = [
     },
     skills: ['Docker & Compose', 'AWS EC2 (Linux)', 'Caddy Reverse Proxy', 'Supabase (Postgres + RLS)', 'SQLite & MySQL'],
     connections: ['backend', 'bots', 'web'],
+    group: 'used',
   },
   {
     id: 'web',
@@ -366,15 +381,16 @@ export const CONSTELLATIONS: ConstellationNode[] = [
     },
     skills: ['React & Next.js', 'TypeScript', 'Tailwind CSS', 'Three.js / GSAP', 'Git & GitHub Actions'],
     connections: ['google', 'infra', 'bots'],
+    group: 'used',
   },
 ];
 
 export const PROJECTS: ProjectItem[] = [
-  /* ===================== TIER 1: 8 UNGGULAN ===================== */
+  /* ===================== CASE STUDIES (tier 1 = 3 headline systems) ===================== */
   {
     id: 'novel-translation-platform',
-    tier: 1,
-    numeral: 'I',
+    tier: 2,
+    numeral: 'IV',
     category: 'ai',
     github: 'https://github.com/agungtrimahmudi-dev/novel-translation-platform',
     badge: { id: 'Pipeline Full-Stack', en: 'Full-Stack Pipeline' },
@@ -431,11 +447,11 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'rekap-data-dokter',
     tier: 1,
-    numeral: 'II',
+    numeral: 'I',
     category: 'workflow',
     github: 'https://github.com/agungtrimahmudi-dev/Rekap-Data-Dokter',
     badge: { id: 'Dipakai Rutin · RS', en: 'In Active Use · Hospital' },
-    metric: { value: '2 jam → 1 mnt', label: { id: 'hemat ~95% waktu', en: '~95% time saved' } },
+    metric: { value: '2 jam → 1 mnt', valueEn: '2 hrs → 1 min', label: { id: 'hemat ~95% waktu', en: '~95% time saved' } },
     tags: ['n8n', 'Apps Script', 'Google Sheets', 'Google Docs', 'Drive API', 'Gmail API'],
     visual: { type: 'image', src: '/img/rekap-rs-workflow.png' },
     copy: {
@@ -488,11 +504,11 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'jurnal-siaga',
     tier: 1,
-    numeral: 'III',
+    numeral: 'II',
     category: 'workflow',
     github: 'https://github.com/agungtrimahmudi-dev/Jurnal-Siaga',
     badge: { id: 'Aktif > 1 Tahun', en: 'Active > 1 Year' },
-    metric: { value: '30 → 2 mnt', label: { id: 'hemat ~80% waktu', en: '~80% time saved' } },
+    metric: { value: '30 → 2 mnt', valueEn: '30 → 2 min', label: { id: 'hemat ~80% waktu', en: '~80% time saved' } },
     tags: ['n8n', 'Google Form', 'Sheets API', 'Drive API', 'SMTP Email', 'JavaScript'],
     visual: { type: 'image', src: '/img/jurnal-siaga.png' },
     copy: {
@@ -545,7 +561,7 @@ export const PROJECTS: ProjectItem[] = [
   {
     id: 'wa-office-archive-bot',
     tier: 1,
-    numeral: 'IV',
+    numeral: 'III',
     category: 'workflow',
     github: 'https://github.com/agungtrimahmudi-dev/wa-office-archive-bot',
     badge: { id: 'Bot & Reliability', en: 'Bot & Reliability' },
@@ -601,12 +617,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'whatsapp-queue-sender',
-    tier: 1,
+    tier: 2,
     numeral: 'V',
     category: 'workflow',
     github: 'https://github.com/agungtrimahmudi-dev/whatsapp-queue-sender',
     badge: { id: 'Backend Service', en: 'Backend Service' },
-    metric: { value: '4 Bug', label: { id: 'kegagalan klasik ditangani', en: 'failure modes eliminated' } },
+    metric: { value: '4 Bug', valueEn: '4 bugs', label: { id: 'kegagalan klasik ditangani', en: 'failure modes eliminated' } },
     tags: ['Node.js', 'Supabase', 'Baileys', 'WhatsApp', 'Queue Worker', 'Pacing'],
     visual: { type: 'diagram', diagramKey: 'wa-queue' },
     copy: {
@@ -658,12 +674,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'recipe-rag-assistant',
-    tier: 1,
+    tier: 2,
     numeral: 'VI',
     category: 'ai',
     github: 'https://github.com/agungtrimahmudi-dev/recipe-rag-assistant',
     badge: { id: 'Studi Kasus · Personal', en: 'Personal · RAG' },
-    metric: { value: '1.000', label: { id: 'resep asli terindeks', en: 'indexed real recipes' } },
+    metric: { value: '1.000', valueEn: '1,000', label: { id: 'resep asli terindeks', en: 'indexed real recipes' } },
     tags: ['Python', 'FastAPI', 'Gemini API', 'Telegram API', 'Docker', 'JSON Embeddings'],
     visual: { type: 'image', src: '/img/recipe-rag.png' },
     copy: {
@@ -715,7 +731,7 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'laporan-hp-mingguan',
-    tier: 1,
+    tier: 2,
     numeral: 'VII',
     category: 'data',
     github: 'https://github.com/agungtrimahmudi-dev/laporan-hp-mingguan',
@@ -772,12 +788,12 @@ export const PROJECTS: ProjectItem[] = [
   },
   {
     id: 'novel-rekomendasi-harian',
-    tier: 1,
+    tier: 2,
     numeral: 'VIII',
     category: 'data',
     github: 'https://github.com/agungtrimahmudi-dev/novel-rekomendasi-harian',
     badge: { id: 'Terjadwal Harian', en: 'Daily Schedule' },
-    metric: { value: '40 / hari', label: { id: '±67 detik per eksekusi', en: '~67s per run' } },
+    metric: { value: '40 / hari', valueEn: '40 / day', label: { id: '±67 detik per eksekusi', en: '~67s per run' } },
     tags: ['n8n', 'Gemini 2.5 Flash', 'Google Sheets', 'Gmail API', 'Web Scraping'],
     visual: { type: 'image', src: '/img/novel-harian.png' },
     copy: {
@@ -828,7 +844,7 @@ export const PROJECTS: ProjectItem[] = [
     },
   },
 
-  /* ===================== TIER 2: 4 PENDUKUNG ===================== */
+  /* ===================== SUPPORTING CASE STUDIES ===================== */
   {
     id: 'public-service-intake-form',
     tier: 2,
@@ -1059,6 +1075,63 @@ export const PROJECTS: ProjectItem[] = [
   },
 ];
 
+export const SPOTLIGHT_PROJECT_IDS = [
+  'rekap-data-dokter',
+  'jurnal-siaga',
+  'wa-office-archive-bot',
+] as const;
+
+export const SERVICES: ServiceItem[] = [
+  {
+    id: 'report-automation',
+    projectId: 'rekap-data-dokter',
+    title: {
+      id: 'Otomasi laporan & dokumen',
+      en: 'Report & document automation',
+    },
+    outcome: {
+      id: 'Tiga file Excel berbeda format menjadi laporan PDF yang masih bisa ditinjau staf, dari sekitar 2 jam menjadi ±1 menit.',
+      en: 'Three mismatched Excel files become a staff-reviewable PDF report in about 1 minute, down from roughly 2 hours.',
+    },
+  },
+  {
+    id: 'ops-bots',
+    projectId: 'wa-office-archive-bot',
+    title: {
+      id: 'Bot WhatsApp/Telegram operasional',
+      en: 'Operational WhatsApp/Telegram bots',
+    },
+    outcome: {
+      id: 'Album foto grup WhatsApp masuk ke arsip Google Drive terstruktur, dengan verifikasi MD5 ganda sebelum dikonfirmasi.',
+      en: 'WhatsApp group photo albums land in a structured Google Drive archive, with double MD5 checks before confirmation.',
+    },
+  },
+  {
+    id: 'ai-rag',
+    projectId: 'recipe-rag-assistant',
+    title: {
+      id: 'Integrasi AI/RAG untuk data internal',
+      en: 'AI/RAG integration for internal data',
+    },
+    outcome: {
+      id: 'Jawaban merujuk koleksi sumber nyata dan menolak jika data tidak ada — dicontohkan pada 1.000 resep terindeks.',
+      en: 'Answers cite a real source collection and decline when nothing matches — shown on 1,000 indexed recipes.',
+    },
+  },
+  {
+    id: 'n8n-self-hosted',
+    projectId: 'jurnal-siaga',
+    title: {
+      id: 'Workflow n8n self-hosted',
+      en: 'Self-hosted n8n workflows',
+    },
+    outcome: {
+      id: 'Jurnal bulanan turun dari 30 menit menjadi 2 menit dan tetap berjalan lebih dari 1 tahun, termasuk setelah dua kali ganti template.',
+      en: 'A monthly journal drops from 30 minutes to 2 and has run for over a year, including after two template changes.',
+    },
+  },
+];
+
 export const CERTIFICATIONS: CertItem[] = [
   {
     title: 'n8n: No Code AI Agent Builder',
@@ -1106,6 +1179,7 @@ export const UI_COPY = {
       experience: 'Pengalaman',
       skills: 'Keahlian',
       projects: 'Proyek',
+      services: 'Layanan',
       contact: 'Kontak',
     },
     hero: {
@@ -1113,25 +1187,31 @@ export const UI_COPY = {
       role: 'Workflow Automation & AI Integration Engineer',
       headline: 'Mengganti pekerjaan manual berulang dengan sistem yang terukur dan mudah dirawat.',
       sub: 'n8n · Python · Integrasi AI & RAG · Bot Operasional',
-      ctaPrimary: 'Lihat Portofolio',
+      ctaPrimary: 'Lihat studi kasus',
       ctaSecondary: 'Hubungi Saya',
       stat1Val: '~95%',
-      stat1Label: 'Waktu dihemat laporan RS',
-      stat2Val: '> 1 thn',
-      stat2Label: 'Jurnal Siaga berjalan aktif',
-      stat3Val: '18',
-      stat3Label: 'Repositori publik GitHub',
+      stat1Label: 'Hemat laporan RS',
+      stat2Val: '~80%',
+      stat2Label: 'Hemat Jurnal Siaga',
+      stat3Val: '> 1 thn',
+      stat3Label: 'Jurnal Siaga aktif',
     },
     celestial: {
       kicker: 'Ringkasan',
       quote: 'Hasil kerja yang diukur dari waktu yang berhasil dihemat.',
       sub: 'Fokus utama saya adalah mengurangi pekerjaan administratif berulang tanpa menambah kerumitan bagi pengguna akhir.',
+      stat1Val: '~95%',
       stat1Label: 'Waktu dihemat pada laporan RS',
       stat1Sub: '2 jam → ±1 menit',
-      stat2Label: 'Repositori publik di GitHub',
+      stat2Val: '~80%',
+      stat2Label: 'Waktu dihemat pada Jurnal Siaga',
+      stat2Sub: '30 → 2 menit',
+      stat3Val: '1+',
       stat3Label: 'Tahun sistem jurnal berjalan',
       stat3Sub: 'Sejak Juli 2025',
-      stat4Label: 'Sertifikasi selesai (2026)',
+      stat4Val: '2× MD5',
+      stat4Label: 'Verifikasi arsip WhatsApp ke Drive',
+      stat4Sub: 'Cek lokal & Drive',
     },
     about: {
       kicker: 'Profil',
@@ -1168,35 +1248,51 @@ export const UI_COPY = {
     },
     education: {
       kicker: 'Pendidikan',
-      title: 'Latar belakang akademik dan sertifikasi.',
-      certsTitle: 'Sertifikasi & Kursus Selesai (2026)',
+      title: 'Latar belakang akademik.',
+      certsTitle: 'Kursus daring selesai (2026)',
+      certsSummary: 'Enam kursus singkat Simplilearn & HP LIFE — pelengkap, bukan bukti utama.',
+      certsToggle: 'Lihat daftar kursus',
     },
     skills: {
       kicker: 'Kompetensi Teknis',
-      title: 'Peta teknologi yang digunakan di dalam proyek.',
-      sub: 'Ringkasan kategori teknologi di atas dapat langsung dibaca; pilih simpul pada peta di bawah untuk melihat rincian alat dan keterkaitannya.',
+      title: 'Keahlian utama, lalu alat yang pernah dipakai.',
+      sub: 'n8n, Python, Google Apps Script, integrasi AI/LLM/RAG, dan bot operasional adalah inti pekerjaan. Alat lain tetap tercantum di kelompok terpisah; pilih simpul pada peta untuk melihat rinciannya.',
       nodeLabel: 'Kategori Kompetensi',
       connectedLabel: 'Berkaitan dengan',
+      coreTitle: 'Keahlian utama',
+      usedTitle: 'Pernah dipakai',
+      coreHint: 'Dipakai berulang di sistem yang berjalan nyata.',
+      usedHint: 'Muncul di pipeline, infrastruktur, atau antarmuka pendukung.',
     },
     projects: {
       kicker: 'Portofolio',
-      title: 'Sistem yang telah dibangun dan diuji.',
-      sub: 'Delapan proyek utama dengan metrik dan rancangan arsitektur terdokumentasi, ditambah empat proyek pendukung. Klik kartu mana pun untuk membaca studi kasus lengkap.',
+      title: 'Tiga sistem yang sudah dipakai di pekerjaan nyata.',
+      sub: 'Rekap kunjungan dokter, Jurnal Siaga, dan bot arsip WhatsApp menjadi bukti utama. Studi kasus lain tetap bisa dibuka di daftar ringkas di bawah.',
       filters: {
-        all: 'Semua (12)',
+        all: 'Semua studi kasus',
         workflow: 'Alur Kerja & Bot',
         ai: 'AI & RAG',
         data: 'Data & Dokumen',
         civic: 'Layanan Publik & Riset',
       },
-      featuredTag: 'Utama',
+      featuredTag: 'Dipakai nyata',
+      supportingTitle: 'Studi kasus lainnya',
+      supportingSub: 'Pipeline, bot, dan riset pendukung — kartu ringkas, studi kasus lengkap tetap tersedia.',
       openCase: 'Baca studi kasus',
       viewGithub: 'Buka di GitHub',
       close: 'Tutup',
       archiveTitle: 'Repositori Publik Lainnya (Langsung dari GitHub)',
+      archiveToggle: 'Tampilkan repositori lain',
       archiveLoading: 'Memuat daftar repositori dari GitHub API…',
       archiveError: 'Daftar langsung belum dapat dimuat. Buka profil GitHub secara langsung.',
       updated: 'diperbarui',
+    },
+    services: {
+      kicker: 'Layanan',
+      title: 'Yang bisa saya kerjakan untuk tim atau instansi Anda.',
+      sub: 'Setiap layanan berangkat dari sistem yang sudah dibangun. Tidak ada paket harga di halaman ini — mulai dari percakapan tentang proses yang ingin disederhanakan.',
+      caseLink: 'Lihat studi kasus terkait',
+      cta: 'Diskusikan kebutuhan Anda',
     },
     contact: {
       kicker: 'Kontak',
@@ -1227,6 +1323,7 @@ export const UI_COPY = {
       experience: 'Experience',
       skills: 'Skills',
       projects: 'Projects',
+      services: 'Services',
       contact: 'Contact',
     },
     hero: {
@@ -1234,25 +1331,31 @@ export const UI_COPY = {
       role: 'Workflow Automation & AI Integration Engineer',
       headline: 'Replacing repetitive manual work with measurable, maintainable systems.',
       sub: 'n8n · Python · AI & RAG Integration · Operational Bots',
-      ctaPrimary: 'View Portfolio',
+      ctaPrimary: 'View case studies',
       ctaSecondary: 'Contact Me',
       stat1Val: '~95%',
-      stat1Label: 'Saved on hospital report',
-      stat2Val: '> 1 yr',
-      stat2Label: 'Jurnal Siaga running live',
-      stat3Val: '18',
-      stat3Label: 'Public GitHub repositories',
+      stat1Label: 'Hospital report saved',
+      stat2Val: '~80%',
+      stat2Label: 'Standby journal saved',
+      stat3Val: '> 1 yr',
+      stat3Label: 'Journal still live',
     },
     celestial: {
       kicker: 'Overview',
       quote: 'Results measured by the hours saved in real work.',
       sub: 'My primary focus is reducing repetitive administrative work without adding complexity for end users.',
+      stat1Val: '~95%',
       stat1Label: 'Saved on hospital report',
       stat1Sub: '2 hrs → ~1 min',
-      stat2Label: 'Public GitHub repos',
+      stat2Val: '~80%',
+      stat2Label: 'Saved on the standby journal',
+      stat2Sub: '30 → 2 min',
+      stat3Val: '1+',
       stat3Label: 'Year live journal running',
       stat3Sub: 'Since July 2025',
-      stat4Label: 'Certifications (2026)',
+      stat4Val: '2× MD5',
+      stat4Label: 'WhatsApp-to-Drive archive checks',
+      stat4Sub: 'Local & Drive verification',
     },
     about: {
       kicker: 'Profile',
@@ -1289,35 +1392,51 @@ export const UI_COPY = {
     },
     education: {
       kicker: 'Education',
-      title: 'Academic background and certifications.',
-      certsTitle: 'Completed Certifications (2026)',
+      title: 'Academic background.',
+      certsTitle: 'Completed online courses (2026)',
+      certsSummary: 'Six short Simplilearn & HP LIFE courses — supporting context, not the main proof.',
+      certsToggle: 'Show course list',
     },
     skills: {
       kicker: 'Technical Competence',
-      title: 'Technology map used across real projects.',
-      sub: 'Core categories above are scannable at a glance; select any node below to inspect related tools and connections.',
+      title: 'Core skills first, then tools used along the way.',
+      sub: 'n8n, Python, Google Apps Script, AI/LLM/RAG integration, and operational bots are the core of the work. Other tools stay listed in a separate group; select a node on the map for details.',
       nodeLabel: 'Skill Category',
       connectedLabel: 'Related to',
+      coreTitle: 'Core skills',
+      usedTitle: 'Also used',
+      coreHint: 'Used repeatedly in systems that run in real work.',
+      usedHint: 'Appears in supporting pipelines, infrastructure, or interfaces.',
     },
     projects: {
       kicker: 'Portfolio',
-      title: 'Systems built and verified.',
-      sub: 'Eight flagship systems with documented architecture and metrics, plus four supporting builds. Select any card to read the complete case study.',
+      title: 'Three systems already used in real work.',
+      sub: 'The doctor-visit report, Jurnal Siaga, and the WhatsApp archive bot are the main proof. Other case studies stay available in the compact list below.',
       filters: {
-        all: 'All (12)',
+        all: 'All case studies',
         workflow: 'Workflow & Bots',
         ai: 'AI & RAG',
         data: 'Data & Docs',
         civic: 'Civic & Research',
       },
-      featuredTag: 'Flagship',
+      featuredTag: 'In real use',
+      supportingTitle: 'Other case studies',
+      supportingSub: 'Supporting pipelines, bots, and research — compact cards, full write-ups still available.',
       openCase: 'Read case study',
       viewGithub: 'Open on GitHub',
       close: 'Close',
       archiveTitle: 'Other Public Repositories (Live GitHub)',
+      archiveToggle: 'Show other repositories',
       archiveLoading: 'Loading repositories from GitHub API…',
       archiveError: 'Live list could not load right now. Visit GitHub directly.',
       updated: 'updated',
+    },
+    services: {
+      kicker: 'Services',
+      title: 'What I can take on for a team or office.',
+      sub: 'Each service is grounded in a system already built. This page lists no prices — start with the process you want to simplify.',
+      caseLink: 'See the matching case study',
+      cta: 'Discuss your workflow',
     },
     contact: {
       kicker: 'Contact',
