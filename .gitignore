@@ -10,3 +10,10 @@ flow-kit.zip
 
 # Catatan kerja internal, bukan bagian dari situs.
 summaries/
+
+# Worker local secrets and install artifacts
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars
+.env
+.env.local

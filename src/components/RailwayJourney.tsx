@@ -6,10 +6,17 @@ import type { Lang } from '../data/profile';
 
 interface RailwayJourneyProps {
   lang: Lang;
+  focusId?: string | null;
 }
 
-export const RailwayJourney: React.FC<RailwayJourneyProps> = ({ lang }) => {
+export const RailwayJourney: React.FC<RailwayJourneyProps> = ({ lang, focusId }) => {
   const [activeIndex, setActiveIndex] = useState(STATIONS.length - 1);
+
+  React.useEffect(() => {
+    if (!focusId) return;
+    const idx = STATIONS.findIndex((s) => s.id === focusId);
+    if (idx >= 0) setActiveIndex(idx);
+  }, [focusId]);
   const active = STATIONS[activeIndex];
   const copy = UI_COPY[lang].experience;
   const pct = (activeIndex / (STATIONS.length - 1)) * 100;
