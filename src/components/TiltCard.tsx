@@ -37,6 +37,15 @@ export const TiltCard: React.FC<TiltCardProps> = ({
     <article
       ref={ref}
       onClick={onClick}
+      onKeyDown={(e) => {
+        if (!onClick) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          onClick();
+        }
+      }}
+      tabIndex={onClick ? 0 : undefined}
+      role={onClick ? 'button' : undefined}
       onPointerMove={handleMove}
       onPointerLeave={handleLeave}
       className={`relative overflow-hidden transition duration-200 hover:-translate-y-1 ${className}`}

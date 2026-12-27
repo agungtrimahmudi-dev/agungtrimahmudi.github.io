@@ -21,6 +21,8 @@ import {
   CERTIFICATIONS,
   PROFILE,
   PROJECTS,
+  SERVICES,
+  SPOTLIGHT_PROJECT_IDS,
   UI_COPY,
 } from './data/profile';
 import type { Lang, ProjectCategory, ProjectItem } from './data/profile';
@@ -36,7 +38,9 @@ import { TanyaAgungLauncher } from './components/TanyaAgungLauncher';
 
 gsap.registerPlugin(ScrollTrigger);
 
-const NAV_IDS = ['home', 'about', 'experience', 'skills', 'projects', 'contact'] as const;
+const NAV_IDS = ['home', 'about', 'experience', 'skills', 'projects', 'services', 'contact'] as const;
+
+const SPOTLIGHT_ORDER = new Map(SPOTLIGHT_PROJECT_IDS.map((id, index) => [id, index]));
 
 export function App() {
   const [lang, setLang] = useState<Lang>('id');
@@ -170,9 +174,33 @@ export function App() {
   }, []);
 
   const filteredProjects = useMemo(() => {
-    if (filter === 'all') return PROJECTS;
-    return PROJECTS.filter((p) => p.category === filter);
+    const list = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
+    return [...list].sort((a, b) => {
+      const aSpot = SPOTLIGHT_ORDER.get(a.id as (typeof SPOTLIGHT_PROJECT_IDS)[number]);
+      const bSpot = SPOTLIGHT_ORDER.get(b.id as (typeof SPOTLIGHT_PROJECT_IDS)[number]);
+      if (aSpot !== undefined && bSpot !== undefined) return aSpot - bSpot;
+      if (aSpot !== undefined) return -1;
+      if (bSpot !== undefined) return 1;
+      return 0;
+    });
   }, [filter]);
+
+  const spotlightProjects = useMemo(
+    () => filteredProjects.filter((p) => SPOTLIGHT_ORDER.has(p.id as (typeof SPOTLIGHT_PROJECT_IDS)[number])),
+    [filteredProjects],
+  );
+  const supportingProjects = useMemo(
+    () => filteredProjects.filter((p) => !SPOTLIGHT_ORDER.has(p.id as (typeof SPOTLIGHT_PROJECT_IDS)[number])),
+    [filteredProjects],
+  );
+
+  const openProjectById = (id: string) => {
+    const project = PROJECTS.find((p) => p.id === id);
+    if (project) {
+      setSelectedProject(project);
+      window.history.replaceState(null, '', `#project/${project.id}`);
+    }
+  };
 
   const handleProjectStep = (dir: -1 | 1) => {
     if (!selectedProject) return;
@@ -225,7 +253,7 @@ export function App() {
             </span>
           </button>
 
-          <div className="hidden lg:flex items-center gap-6">
+          <div className="hidden lg:flex items-center gap-4 xl:gap-6">
             {NAV_IDS.map((id) => (
               <button
                 key={id}
@@ -352,9 +380,9 @@ export function App() {
               </div>
 
               {/* Instant above-the-fold proof metrics */}
-              <div className="grid grid-cols-3 gap-4 sm:gap-6 pt-6 border-t border-white/15 max-w-xl">
+              <div className="grid grid-cols-3 gap-3 sm:gap-6 pt-6 border-t border-white/15 max-w-xl">
                 <div>
-                  <div className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                  <div className="font-display text-2xl sm:text-3xl font-semibold text-white leading-tight">
                     {copy.hero.stat1Val}
                   </div>
                   <div className="text-xs text-[#D5DCEE] mt-0.5 leading-snug">
@@ -362,7 +390,7 @@ export function App() {
                   </div>
                 </div>
                 <div>
-                  <div className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                  <div className="font-display text-2xl sm:text-3xl font-semibold text-white leading-tight">
                     {copy.hero.stat2Val}
                   </div>
                   <div className="text-xs text-[#D5DCEE] mt-0.5 leading-snug">
@@ -370,7 +398,7 @@ export function App() {
                   </div>
                 </div>
                 <div>
-                  <div className="font-display text-2xl sm:text-3xl font-semibold text-white">
+                  <div className="font-display text-2xl sm:text-3xl font-semibold text-white leading-tight">
                     {copy.hero.stat3Val}
                   </div>
                   <div className="text-xs text-[#D5DCEE] mt-0.5 leading-snug">
@@ -418,10 +446,10 @@ export function App() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
               {[
-                { val: '~95%', label: copy.celestial.stat1Label, sub: copy.celestial.stat1Sub },
-                { val: '18', label: copy.celestial.stat2Label, sub: 'agungtrimahmudi-dev' },
-                { val: '1+', label: copy.celestial.stat3Label, sub: copy.celestial.stat3Sub },
-                { val: '6', label: copy.celestial.stat4Label, sub: 'Simplilearn & HP LIFE' },
+                { val: copy.celestial.stat1Val, label: copy.celestial.stat1Label, sub: copy.celestial.stat1Sub },
+                { val: copy.celestial.stat2Val, label: copy.celestial.stat2Label, sub: copy.celestial.stat2Sub },
+                { val: copy.celestial.stat3Val, label: copy.celestial.stat3Label, sub: copy.celestial.stat3Sub },
+                { val: copy.celestial.stat4Val, label: copy.celestial.stat4Label, sub: copy.celestial.stat4Sub },
               ].map((s) => (
                 <div key={s.label} className="space-y-1 border-l-2 border-[#F5B971]/60 pl-4">
                   <div className="font-display text-3xl sm:text-4xl font-semibold text-white">
@@ -537,33 +565,33 @@ export function App() {
               </ul>
             </div>
 
-            <div className="lg:col-span-7 flex flex-col gap-4">
-              <div className="font-tech text-xs uppercase tracking-[0.16em] text-[#D5DCEE] sky-text">
-                {copy.education.certsTitle}
-              </div>
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {CERTIFICATIONS.map((cert) => (
-                  <div
-                    key={cert.title}
-                    className="surface-panel rounded-2xl p-5 flex items-start gap-3.5 transition hover:border-[#F5B971]/45"
-                  >
-                    <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/14 bg-white/[0.06] text-[#F5B971]">
-                      <Certificate weight="duotone" className="h-5 w-5" />
-                    </span>
-                    <div>
-                      <h4 className="text-sm font-semibold text-white leading-snug">
-                        {cert.title}
-                      </h4>
-                      <p className="mt-1 font-tech text-xs text-[#B9C4DA]">
-                        {cert.issuer} · {cert.year}
-                      </p>
-                      <span className="mt-2 inline-block rounded-full border border-white/14 bg-white/[0.05] px-2.5 py-0.5 text-xs text-[#E7ECF7]">
-                        {cert.track[lang]}
-                      </span>
+            <div className="lg:col-span-7">
+              <details className="surface-panel rounded-3xl p-6 sm:p-8 group">
+                <summary className="cursor-pointer list-none flex items-start justify-between gap-4">
+                  <div>
+                    <div className="font-tech text-xs uppercase tracking-[0.16em] text-[#D5DCEE]">
+                      {copy.education.certsTitle}
                     </div>
+                    <p className="mt-2 text-sm leading-relaxed text-[#D5DCEE]">
+                      {copy.education.certsSummary}
+                    </p>
+                    <p className="mt-3 text-xs font-medium text-[#F5B971]">
+                      {copy.education.certsToggle}
+                    </p>
                   </div>
-                ))}
-              </div>
+                  <Certificate weight="duotone" className="h-5 w-5 shrink-0 text-[#F5B971] mt-1" />
+                </summary>
+                <ul className="mt-5 space-y-3 border-t border-white/12 pt-5">
+                  {CERTIFICATIONS.map((cert) => (
+                    <li key={cert.title} className="flex flex-col sm:flex-row sm:items-baseline sm:justify-between gap-1">
+                      <span className="text-sm text-white">{cert.title}</span>
+                      <span className="font-tech text-xs text-[#B9C4DA]">
+                        {cert.issuer} · {cert.year} · {cert.track[lang]}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              </details>
             </div>
           </div>
         </section>
@@ -620,71 +648,182 @@ export function App() {
             </div>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {filteredProjects.map((project) => (
-              <TiltCard
-                key={project.id}
-                onClick={() => {
-                  setSelectedProject(project);
-                  window.history.replaceState(null, '', `#project/${project.id}`);
-                }}
-                className="group surface-panel rounded-3xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer hover:border-[#F5B971]/65"
-              >
-                <div>
-                  <ProjectVisual visual={project.visual} title={project.copy[lang].title} />
+          {spotlightProjects.length > 0 && (
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+              {spotlightProjects.map((project) => (
+                <TiltCard
+                  key={project.id}
+                  onClick={() => {
+                    setSelectedProject(project);
+                    window.history.replaceState(null, '', `#project/${project.id}`);
+                  }}
+                  className="group surface-panel rounded-3xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer hover:border-[#F5B971]/65"
+                >
+                  <div>
+                    <ProjectVisual visual={project.visual} title={project.copy[lang].title} />
 
-                  <div className="mt-4 flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <span className="font-tech text-xs font-medium text-[#F5B971]">
-                        {project.numeral}.
-                      </span>
-                      <span className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-tech text-[11px] text-[#E7ECF7]">
-                        {project.badge[lang]}
-                      </span>
-                    </div>
-                    {project.tier === 1 && (
+                    <div className="mt-4 flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-2">
+                        <span className="font-tech text-xs font-medium text-[#F5B971]">
+                          {project.numeral}.
+                        </span>
+                        <span className="rounded-full border border-white/15 bg-white/[0.06] px-2.5 py-0.5 font-tech text-[11px] text-[#E7ECF7]">
+                          {project.badge[lang]}
+                        </span>
+                      </div>
                       <span className="font-tech text-[11px] text-[#F5B971]">
                         {copy.projects.featuredTag}
                       </span>
-                    )}
+                    </div>
+
+                    <h3 className="mt-2.5 font-display text-xl sm:text-2xl text-white font-semibold leading-snug group-hover:text-[#FBE0BC] transition-colors">
+                      {project.copy[lang].title}
+                    </h3>
+                    <p className="mt-2 text-sm leading-relaxed text-[#D5DCEE] line-clamp-3">
+                      {project.copy[lang].hook}
+                    </p>
                   </div>
 
-                  <h3 className="mt-2.5 font-display text-xl sm:text-2xl text-white font-semibold leading-snug group-hover:text-[#FBE0BC] transition-colors">
-                    {project.copy[lang].title}
-                  </h3>
-                  <p className="mt-2 text-sm leading-relaxed text-[#D5DCEE] line-clamp-3">
-                    {project.copy[lang].hook}
-                  </p>
-                </div>
+                  <div className="mt-5 pt-4 border-t border-white/12 space-y-2.5">
+                    <div className="flex items-baseline justify-between gap-2">
+                      <span className="font-tech text-sm font-medium text-[#F5B971]">
+                        {lang === 'en' ? (project.metric.valueEn ?? project.metric.value) : project.metric.value}
+                      </span>
+                      <span className="text-xs text-[#B9C4DA] text-right">
+                        {project.metric.label[lang]}
+                      </span>
+                    </div>
+                    <div className="flex items-center justify-between">
+                      <span className="text-xs font-medium text-white group-hover:text-[#F5B971] inline-flex items-center gap-1">
+                        {copy.projects.openCase}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="font-tech text-[11px] text-[#B9C4DA]">
+                        {project.tags.slice(0, 2).join(' · ')}
+                      </span>
+                    </div>
+                  </div>
+                </TiltCard>
+              ))}
+            </div>
+          )}
 
-                <div className="mt-5 pt-4 border-t border-white/12 space-y-2.5">
-                  <div className="flex items-baseline justify-between gap-2">
-                    <span className="font-tech text-sm font-medium text-[#F5B971]">
-                      {project.metric.value}
-                    </span>
-                    <span className="text-xs text-[#B9C4DA] text-right">
-                      {project.metric.label[lang]}
-                    </span>
-                  </div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-medium text-white group-hover:text-[#F5B971] inline-flex items-center gap-1">
-                      {copy.projects.openCase}
-                      <ArrowRight className="h-3.5 w-3.5" />
-                    </span>
-                    <span className="font-tech text-[11px] text-[#B9C4DA]">
-                      {project.tags.slice(0, 2).join(' · ')}
-                    </span>
-                  </div>
-                </div>
-              </TiltCard>
-            ))}
+          {supportingProjects.length > 0 && (
+            <div className="mt-12">
+              <div className="mb-5 max-w-2xl">
+                <h3 className="font-display text-2xl text-white font-semibold">
+                  {copy.projects.supportingTitle}
+                </h3>
+                <p className="mt-2 text-sm text-[#D5DCEE] leading-relaxed">
+                  {copy.projects.supportingSub}
+                </p>
+              </div>
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
+                {supportingProjects.map((project) => (
+                  <button
+                    key={project.id}
+                    type="button"
+                    onClick={() => {
+                      setSelectedProject(project);
+                      window.history.replaceState(null, '', `#project/${project.id}`);
+                    }}
+                    className="surface-panel rounded-2xl p-4 text-left transition hover:border-[#F5B971]/60 cursor-pointer"
+                  >
+                    <div className="flex items-start justify-between gap-3">
+                      <div className="min-w-0">
+                        <div className="flex flex-wrap items-center gap-2">
+                          <span className="font-tech text-[11px] text-[#F5B971]">{project.numeral}.</span>
+                          <span className="rounded-full border border-white/15 bg-white/[0.06] px-2 py-0.5 font-tech text-[10px] text-[#E7ECF7]">
+                            {project.badge[lang]}
+                          </span>
+                        </div>
+                        <h4 className="mt-2 font-display text-lg text-white font-semibold leading-snug">
+                          {project.copy[lang].title}
+                        </h4>
+                        <p className="mt-1.5 text-sm leading-relaxed text-[#D5DCEE] line-clamp-2">
+                          {project.copy[lang].hook}
+                        </p>
+                      </div>
+                      <div className="shrink-0 text-right">
+                        <div className="font-tech text-xs font-medium text-[#F5B971]">
+                          {lang === 'en' ? (project.metric.valueEn ?? project.metric.value) : project.metric.value}
+                        </div>
+                        <div className="mt-1 text-[11px] text-[#B9C4DA] max-w-[7.5rem]">
+                          {project.metric.label[lang]}
+                        </div>
+                      </div>
+                    </div>
+                    <div className="mt-3 flex items-center justify-between gap-2">
+                      <span className="text-xs font-medium text-white inline-flex items-center gap-1">
+                        {copy.projects.openCase}
+                        <ArrowRight className="h-3.5 w-3.5" />
+                      </span>
+                      <span className="font-tech text-[11px] text-[#B9C4DA]">
+                        {project.tags.slice(0, 2).join(' · ')}
+                      </span>
+                    </div>
+                  </button>
+                ))}
+              </div>
+            </div>
+          )}
+
+          <details className="mt-12 pt-8 border-t border-white/14">
+            <summary className="cursor-pointer list-none text-center">
+              <span className="font-tech text-xs uppercase tracking-[0.18em] text-[#D5DCEE] sky-text">
+                {copy.projects.archiveTitle}
+              </span>
+              <span className="mt-2 block text-xs text-[#F5B971]">{copy.projects.archiveToggle}</span>
+            </summary>
+            <div className="mt-6">
+              <LiveRepos lang={lang} />
+            </div>
+          </details>
+        </section>
+
+        {/* ================= SERVICES ================= */}
+        <section id="services" className="mx-auto max-w-6xl py-16 sm:py-24">
+          <div className="gsap-reveal mb-8 max-w-3xl">
+            <p className="font-tech text-xs uppercase tracking-[0.18em] text-[#F5B971] sky-text">
+              {copy.services.kicker}
+            </p>
+            <h2 className="mt-2 font-display text-3xl sm:text-5xl font-semibold text-white leading-tight sky-text">
+              {copy.services.title}
+            </h2>
+            <p className="mt-3 text-sm sm:text-base text-[#D5DCEE] sky-text">
+              {copy.services.sub}
+            </p>
+            <button
+              type="button"
+              onClick={() => scrollTo('contact')}
+              className="btn-accent mt-6 inline-flex items-center gap-2 rounded-full px-6 py-3 text-sm font-semibold cursor-pointer"
+            >
+              {copy.services.cta}
+              <ArrowRight weight="bold" className="h-4 w-4" />
+            </button>
           </div>
 
-          <div className="mt-16 pt-12 border-t border-white/14">
-            <h3 className="font-tech text-xs uppercase tracking-[0.18em] text-[#D5DCEE] mb-6 text-center sky-text">
-              {copy.projects.archiveTitle}
-            </h3>
-            <LiveRepos lang={lang} />
+          <div className="gsap-reveal grid grid-cols-1 md:grid-cols-2 gap-4">
+            {SERVICES.map((service) => (
+              <article key={service.id} className="surface-panel rounded-3xl p-6 flex flex-col justify-between gap-5">
+                <div>
+                  <h3 className="font-display text-xl sm:text-2xl text-white font-semibold leading-snug">
+                    {service.title[lang]}
+                  </h3>
+                  <p className="mt-3 text-sm leading-relaxed text-[#D5DCEE]">
+                    {service.outcome[lang]}
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => openProjectById(service.projectId)}
+                  className="self-start text-xs font-medium text-[#F5B971] inline-flex items-center gap-1 hover:text-[#FBE0BC] cursor-pointer"
+                >
+                  {copy.services.caseLink}
+                  <ArrowRight className="h-3.5 w-3.5" />
+                </button>
+              </article>
+            ))}
           </div>
         </section>
 

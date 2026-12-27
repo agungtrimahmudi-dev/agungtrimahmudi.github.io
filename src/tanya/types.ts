@@ -10,6 +10,7 @@ export type ChunkKind =
   | 'project'
   | 'cert'
   | 'contact'
+  | 'service'
   | 'repo';
 
 export type ListGroup =
@@ -20,6 +21,7 @@ export type ListGroup =
   | 'skills'
   | 'timesaved'
   | 'contact'
+  | 'services'
   | 'repos';
 
 export interface LocalizedText {

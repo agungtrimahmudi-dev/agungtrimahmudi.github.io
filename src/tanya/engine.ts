@@ -60,6 +60,7 @@ const INTENT_PATTERNS: { intent: string; group?: ListGroup; re: RegExp }[] = [
   { intent: 'internship', group: 'internships', re: /(magang|internship|\bintern\b|maganghub)/i },
   { intent: 'timesaved', group: 'timesaved', re: /(hemat|dihemat|penghematan|saved|\bsave\b|berapa.*(waktu|jam|menit)|time saved|hours? saved)/i },
   { intent: 'certs', group: 'certs', re: /(sertifikasi|sertifikat|certification|certificate|kursus)/i },
+  { intent: 'services', group: 'services', re: /(layanan|\bservices?\b|bisa bantu|help with|what can .{0,40}help)/i },
   { intent: 'skills', group: 'skills', re: /(keahlian|skill|teknologi|stack|kompetensi|bisa apa|\btools?\b)/i },
   { intent: 'education', re: /(pendidikan|education|kuliah|universitas|kampus|\bipk\b|\bgpa\b|lulus|sarjana|degree)/i },
   { intent: 'automation', group: 'automation', re: /(otomasi|automation|otomatis|\bn8n\b|workflow)/i },
@@ -313,6 +314,9 @@ function pickList(index: KnowledgeIndex, group: ListGroup, scored: Scored[]): Kn
   if (group === 'repos') {
     return index.chunks.filter((c) => c.listGroup === 'repos');
   }
+  if (group === 'services') {
+    return index.chunks.filter((c) => c.kind === 'service' && c.id.startsWith('service-'));
+  }
   if (group === 'skills') {
     const skillStops = new Set([
       'keahlian', 'skill', 'skills', 'teknologi', 'stack', 'kompetensi', 'tools', 'tool',
@@ -441,7 +445,7 @@ export function answerQuestion(index: KnowledgeIndex, query: string, uiLang: Lan
     };
   }
 
-  if (intentHit?.group && ['internships', 'certs', 'skills', 'timesaved', 'automation', 'projects', 'repos'].includes(intentHit.group)) {
+  if (intentHit?.group && ['internships', 'certs', 'skills', 'timesaved', 'automation', 'projects', 'repos', 'services'].includes(intentHit.group)) {
     // If the query also names a specific project, prefer the focused answer.
     const namedProject = scored.find(
       (s) => s.chunk.kind === 'project' && s.score >= 6 && s.overlap.length >= 2,
@@ -481,6 +485,10 @@ export function answerQuestion(index: KnowledgeIndex, query: string, uiLang: Lan
           repos: {
             id: 'Repositori publik GitHub yang masuk indeks (tanpa fork/arsip):',
             en: 'Public GitHub repositories included in the index (forks and archived repos omitted):',
+          },
+          services: {
+            id: 'Layanan yang tercantum di situs, masing-masing berangkat dari sistem yang sudah dibangun:',
+            en: 'Services listed on the site, each grounded in a system already built:',
           },
         };
         const intro = intros[intentHit.group]?.[lang] ?? (lang === 'en' ? 'From the portfolio:' : 'Menurut portofolio:');

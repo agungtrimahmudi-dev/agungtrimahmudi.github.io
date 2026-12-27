@@ -11,6 +11,7 @@ import {
   CONSTELLATIONS,
   PROFILE,
   PROJECTS,
+  SERVICES,
   STATIONS,
   UI_COPY,
 } from '../src/data/profile.ts';
@@ -121,28 +122,30 @@ chunks.push(
     sourceLabel: loc('Ringkasan', 'Overview'),
     title: loc(UI_COPY.id.celestial.quote, UI_COPY.en.celestial.quote),
     lead: loc(
-      `Ringkasan terukur: ${UI_COPY.id.hero.stat1Val} ${UI_COPY.id.hero.stat1Label} (${UI_COPY.id.celestial.stat1Sub}); ${UI_COPY.id.hero.stat2Val} ${UI_COPY.id.hero.stat2Label}; ${UI_COPY.id.hero.stat3Val} ${UI_COPY.id.hero.stat3Label}; ${UI_COPY.id.celestial.stat4Label}: 6.`,
-      `Measured overview: ${UI_COPY.en.hero.stat1Val} ${UI_COPY.en.hero.stat1Label} (${UI_COPY.en.celestial.stat1Sub}); ${UI_COPY.en.hero.stat2Val} ${UI_COPY.en.hero.stat2Label}; ${UI_COPY.en.hero.stat3Val} ${UI_COPY.en.hero.stat3Label}; ${UI_COPY.en.celestial.stat4Label}: 6.`,
+      `Ringkasan terukur: ${UI_COPY.id.hero.stat1Val} ${UI_COPY.id.hero.stat1Label} (${UI_COPY.id.celestial.stat1Sub}); ${UI_COPY.id.hero.stat2Val} ${UI_COPY.id.hero.stat2Label} (${UI_COPY.id.celestial.stat2Sub}); ${UI_COPY.id.hero.stat3Val} ${UI_COPY.id.hero.stat3Label}; ${UI_COPY.id.celestial.stat4Val} ${UI_COPY.id.celestial.stat4Label} (${UI_COPY.id.celestial.stat4Sub}); ${CERTIFICATIONS.length} kursus daring selesai (2026).`,
+      `Measured overview: ${UI_COPY.en.hero.stat1Val} ${UI_COPY.en.hero.stat1Label} (${UI_COPY.en.celestial.stat1Sub}); ${UI_COPY.en.hero.stat2Val} ${UI_COPY.en.hero.stat2Label} (${UI_COPY.en.celestial.stat2Sub}); ${UI_COPY.en.hero.stat3Val} ${UI_COPY.en.hero.stat3Label}; ${UI_COPY.en.celestial.stat4Val} ${UI_COPY.en.celestial.stat4Label} (${UI_COPY.en.celestial.stat4Sub}); ${CERTIFICATIONS.length} online courses completed (2026).`,
     ),
     text: loc(
       [
         UI_COPY.id.celestial.quote,
         UI_COPY.id.celestial.sub,
         `${UI_COPY.id.hero.stat1Val} ${UI_COPY.id.hero.stat1Label} (${UI_COPY.id.celestial.stat1Sub}).`,
-        `${UI_COPY.id.hero.stat2Val} ${UI_COPY.id.hero.stat2Label}.`,
+        `${UI_COPY.id.hero.stat2Val} ${UI_COPY.id.hero.stat2Label} (${UI_COPY.id.celestial.stat2Sub}).`,
         `${UI_COPY.id.hero.stat3Val} ${UI_COPY.id.hero.stat3Label} (${UI_COPY.id.celestial.stat3Sub}).`,
-        `${UI_COPY.id.celestial.stat4Label}: 6 (Simplilearn & HP LIFE).`,
+        `${UI_COPY.id.celestial.stat4Val} ${UI_COPY.id.celestial.stat4Label} (${UI_COPY.id.celestial.stat4Sub}).`,
+        `${CERTIFICATIONS.length} kursus daring selesai (2026) dari Simplilearn & HP LIFE.`,
       ].join(' '),
       [
         UI_COPY.en.celestial.quote,
         UI_COPY.en.celestial.sub,
         `${UI_COPY.en.hero.stat1Val} ${UI_COPY.en.hero.stat1Label} (${UI_COPY.en.celestial.stat1Sub}).`,
-        `${UI_COPY.en.hero.stat2Val} ${UI_COPY.en.hero.stat2Label}.`,
+        `${UI_COPY.en.hero.stat2Val} ${UI_COPY.en.hero.stat2Label} (${UI_COPY.en.celestial.stat2Sub}).`,
         `${UI_COPY.en.hero.stat3Val} ${UI_COPY.en.hero.stat3Label} (${UI_COPY.en.celestial.stat3Sub}).`,
-        `${UI_COPY.en.celestial.stat4Label}: 6 (Simplilearn & HP LIFE).`,
+        `${UI_COPY.en.celestial.stat4Val} ${UI_COPY.en.celestial.stat4Label} (${UI_COPY.en.celestial.stat4Sub}).`,
+        `${CERTIFICATIONS.length} online courses completed (2026) from Simplilearn & HP LIFE.`,
       ].join(' '),
     ),
-    keywords: ['hemat', 'dihemat', 'waktu', 'saved', 'statistik', 'metrics', '95', 'jurnal'],
+    keywords: ['hemat', 'dihemat', 'waktu', 'saved', 'statistik', 'metrics', '95', '80', 'jurnal', 'md5'],
     intents: ['timesaved', 'about'],
     listGroup: 'timesaved',
   }),
@@ -277,12 +280,12 @@ for (const skill of CONSTELLATIONS) {
       sourceLabel: loc(`Keahlian · ${skill.label.id}`, `Skills · ${skill.label.en}`),
       title: loc(skill.label.id, skill.label.en),
       lead: loc(
-        `${skill.label.id}: ${skill.skills.join(', ')}. ${skill.description.id}`,
-        `${skill.label.en}: ${skill.skills.join(', ')}. ${skill.description.en}`,
+        `${skill.label.id} (${skill.group === 'core' ? UI_COPY.id.skills.coreTitle : UI_COPY.id.skills.usedTitle}): ${skill.skills.join(', ')}. ${skill.description.id}`,
+        `${skill.label.en} (${skill.group === 'core' ? UI_COPY.en.skills.coreTitle : UI_COPY.en.skills.usedTitle}): ${skill.skills.join(', ')}. ${skill.description.en}`,
       ),
       text: loc(
-        `${skill.label.id}. ${skill.description.id} Alat: ${skill.skills.join(', ')}.`,
-        `${skill.label.en}. ${skill.description.en} Tools: ${skill.skills.join(', ')}.`,
+        `${skill.label.id}. Kelompok: ${skill.group === 'core' ? UI_COPY.id.skills.coreTitle : UI_COPY.id.skills.usedTitle}. ${skill.description.id} Alat: ${skill.skills.join(', ')}.`,
+        `${skill.label.en}. Group: ${skill.group === 'core' ? UI_COPY.en.skills.coreTitle : UI_COPY.en.skills.usedTitle}. ${skill.description.en} Tools: ${skill.skills.join(', ')}.`,
       ),
       keywords: [skill.id, skill.label.id, skill.label.en, ...skill.skills, 'keahlian', 'skill', 'teknologi'],
       intents: ['skills'],
@@ -294,6 +297,7 @@ for (const skill of CONSTELLATIONS) {
 for (const project of PROJECTS) {
   const idCopy = project.copy.id;
   const enCopy = project.copy.en;
+  const metricEn = project.metric.valueEn ?? project.metric.value;
   const isAutomation =
     project.category === 'workflow' ||
     project.tags.some((t) => /n8n|apps script|baileys|whatsapp/i.test(t));
@@ -310,7 +314,7 @@ for (const project of PROJECTS) {
       title: loc(idCopy.title, enCopy.title),
       lead: loc(
         `${idCopy.title}: ${idCopy.hook} Metrik: ${project.metric.value} (${project.metric.label.id}).`,
-        `${enCopy.title}: ${enCopy.hook} Metric: ${project.metric.value} (${project.metric.label.en}).`,
+        `${enCopy.title}: ${enCopy.hook} Metric: ${metricEn} (${project.metric.label.en}).`,
       ),
       text: loc(
         [
@@ -326,7 +330,7 @@ for (const project of PROJECTS) {
           enCopy.title,
           project.badge.en,
           enCopy.hook,
-          `Metric: ${project.metric.value} — ${project.metric.label.en}.`,
+          `Metric: ${metricEn} — ${project.metric.label.en}.`,
           `Tech: ${project.tags.join(', ')}.`,
           ...enCopy.sections.map((s) => `${s.h}: ${s.p}`),
           `GitHub: ${project.github}`,
@@ -338,6 +342,7 @@ for (const project of PROJECTS) {
         enCopy.title,
         ...project.tags,
         project.metric.value,
+        metricEn,
         project.category,
         'proyek',
         'project',
@@ -371,6 +376,91 @@ for (const project of PROJECTS) {
       }),
     );
   }
+}
+
+chunks.push(
+  chunk({
+    id: 'services-overview',
+    kind: 'service',
+    href: '#services',
+    sourceLabel: loc('Layanan', 'Services'),
+    title: loc(UI_COPY.id.services.title, UI_COPY.en.services.title),
+    lead: loc(UI_COPY.id.services.sub, UI_COPY.en.services.sub),
+    text: loc(
+      [
+        UI_COPY.id.services.kicker,
+        UI_COPY.id.services.title,
+        UI_COPY.id.services.sub,
+        UI_COPY.id.services.cta,
+        ...SERVICES.map((service) => `${service.title.id}: ${service.outcome.id}`),
+      ].join(' '),
+      [
+        UI_COPY.en.services.kicker,
+        UI_COPY.en.services.title,
+        UI_COPY.en.services.sub,
+        UI_COPY.en.services.cta,
+        ...SERVICES.map((service) => `${service.title.en}: ${service.outcome.en}`),
+      ].join(' '),
+    ),
+    keywords: [
+      'layanan',
+      'services',
+      'service',
+      'bisa bantu',
+      'help with',
+      'otomasi laporan',
+      'bot',
+      'rag',
+      'n8n',
+    ],
+    intents: ['services', 'about'],
+    listGroup: 'services',
+  }),
+);
+
+for (const service of SERVICES) {
+  const related = PROJECTS.find((project) => project.id === service.projectId);
+  chunks.push(
+    chunk({
+      id: `service-${service.id}`,
+      kind: 'service',
+      href: '#services',
+      sourceLabel: loc('Layanan', 'Services'),
+      title: loc(service.title.id, service.title.en),
+      lead: loc(
+        `${service.title.id}: ${service.outcome.id}`,
+        `${service.title.en}: ${service.outcome.en}`,
+      ),
+      text: loc(
+        [
+          `${service.title.id}. ${service.outcome.id}`,
+          related ? `Studi kasus terkait: ${related.copy.id.title}.` : '',
+          UI_COPY.id.services.cta,
+        ]
+          .filter(Boolean)
+          .join(' '),
+        [
+          `${service.title.en}. ${service.outcome.en}`,
+          related ? `Related case study: ${related.copy.en.title}.` : '',
+          UI_COPY.en.services.cta,
+        ]
+          .filter(Boolean)
+          .join(' '),
+      ),
+      keywords: [
+        service.id,
+        service.projectId,
+        service.title.id,
+        service.title.en,
+        related?.copy.id.title ?? '',
+        related?.copy.en.title ?? '',
+        'layanan',
+        'services',
+      ].filter(Boolean),
+      intents: ['services'],
+      listGroup: 'services',
+    }),
+  );
 }
 
 chunks.push(

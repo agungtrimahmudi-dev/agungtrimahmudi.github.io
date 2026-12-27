@@ -70,7 +70,7 @@ export const ProjectModal: React.FC<ProjectModalProps> = ({
                   {project.badge[lang]}
                 </span>
                 <span className="rounded-full border border-[#F5B971]/45 bg-[#F5B971]/12 px-2.5 py-0.5 font-tech text-[11px] text-[#FBE0BC]">
-                  {project.metric.value} · {project.metric.label[lang]}
+                  {lang === 'en' ? (project.metric.valueEn ?? project.metric.value) : project.metric.value} · {project.metric.label[lang]}
                 </span>
               </div>
               <button
