@@ -34,6 +34,7 @@ import { ProjectVisual } from './components/ProjectDiagram';
 import { ProjectModal } from './components/ProjectModal';
 import { LiveRepos } from './components/LiveRepos';
 import { TiltCard } from './components/TiltCard';
+import { TanyaAgungLauncher } from './components/TanyaAgungLauncher';
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -48,6 +49,8 @@ export function App() {
   const [selectedProject, setSelectedProject] = useState<ProjectItem | null>(null);
   const [formState, setFormState] = useState<'idle' | 'sending' | 'success' | 'error'>('idle');
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [experienceFocus, setExperienceFocus] = useState<string | null>(null);
+  const [skillFocus, setSkillFocus] = useState<string | null>(null);
 
   const lenisRef = useRef<Lenis | null>(null);
   const rootRef = useRef<HTMLDivElement>(null);
@@ -126,6 +129,50 @@ export function App() {
     }
   };
 
+  const applyHash = (rawHash: string) => {
+    const hash = rawHash.replace(/^#/, '');
+    if (!hash) return;
+    const [head, tail] = hash.split('/');
+    if (head === 'project' && tail) {
+      const project = PROJECTS.find((p) => p.id === tail);
+      if (project) {
+        setSelectedProject(project);
+        scrollTo('projects');
+      }
+      return;
+    }
+    if (head === 'experience') {
+      if (tail) setExperienceFocus(tail);
+      scrollTo('experience');
+      return;
+    }
+    if (head === 'skills') {
+      if (tail) setSkillFocus(tail);
+      scrollTo('skills');
+      return;
+    }
+    scrollTo(head);
+  };
+
+  const navigateFromAssistant = (href: string) => {
+    if (/^https?:/i.test(href)) {
+      window.open(href, '_blank', 'noopener,noreferrer');
+      return;
+    }
+    const hash = href.startsWith('#') ? href : `#${href}`;
+    window.history.replaceState(null, '', hash);
+    applyHash(hash);
+  };
+
+  useEffect(() => {
+    applyHash(window.location.hash);
+    const onHash = () => applyHash(window.location.hash);
+    window.addEventListener('hashchange', onHash);
+    return () => window.removeEventListener('hashchange', onHash);
+    // Hash routing is wired once; scroll helpers close over latest lenis via refs.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
   const filteredProjects = useMemo(() => {
     const list = filter === 'all' ? PROJECTS : PROJECTS.filter((p) => p.category === filter);
     return [...list].sort((a, b) => {
@@ -149,7 +196,10 @@ export function App() {
 
   const openProjectById = (id: string) => {
     const project = PROJECTS.find((p) => p.id === id);
-    if (project) setSelectedProject(project);
+    if (project) {
+      setSelectedProject(project);
+      window.history.replaceState(null, '', `#project/${project.id}`);
+    }
   };
 
   const handleProjectStep = (dir: -1 | 1) => {
@@ -157,7 +207,9 @@ export function App() {
     const idx = filteredProjects.findIndex((p) => p.id === selectedProject.id);
     if (idx === -1) return;
     const nextIdx = (idx + dir + filteredProjects.length) % filteredProjects.length;
-    setSelectedProject(filteredProjects[nextIdx]);
+    const next = filteredProjects[nextIdx];
+    setSelectedProject(next);
+    window.history.replaceState(null, '', `#project/${next.id}`);
   };
 
   const handleContactSubmit = async (e: React.FormEvent<HTMLFormElement>) => {
@@ -464,7 +516,7 @@ export function App() {
           </div>
 
           <div className="gsap-reveal">
-            <RailwayJourney lang={lang} />
+            <RailwayJourney lang={lang} focusId={experienceFocus} />
           </div>
         </section>
 
@@ -559,7 +611,7 @@ export function App() {
           </div>
 
           <div className="gsap-reveal">
-            <ConstellationMap lang={lang} />
+            <ConstellationMap lang={lang} focusId={skillFocus} />
           </div>
         </section>
 
@@ -601,7 +653,10 @@ export function App() {
               {spotlightProjects.map((project) => (
                 <TiltCard
                   key={project.id}
-                  onClick={() => setSelectedProject(project)}
+                  onClick={() => {
+                    setSelectedProject(project);
+                    window.history.replaceState(null, '', `#project/${project.id}`);
+                  }}
                   className="group surface-panel rounded-3xl p-4 sm:p-5 flex flex-col justify-between cursor-pointer hover:border-[#F5B971]/65"
                 >
                   <div>
@@ -668,7 +723,10 @@ export function App() {
                   <button
                     key={project.id}
                     type="button"
-                    onClick={() => setSelectedProject(project)}
+                    onClick={() => {
+                      setSelectedProject(project);
+                      window.history.replaceState(null, '', `#project/${project.id}`);
+                    }}
                     className="surface-panel rounded-2xl p-4 text-left transition hover:border-[#F5B971]/60 cursor-pointer"
                   >
                     <div className="flex items-start justify-between gap-3">
@@ -922,9 +980,20 @@ export function App() {
       <ProjectModal
         project={selectedProject}
         lang={lang}
-        onClose={() => setSelectedProject(null)}
+        onClose={() => {
+          setSelectedProject(null);
+          if (window.location.hash.startsWith('#project/')) {
+            window.history.replaceState(null, '', '#projects');
+          }
+        }}
         onPrev={() => handleProjectStep(-1)}
         onNext={() => handleProjectStep(1)}
+      />
+
+      <TanyaAgungLauncher
+        lang={lang}
+        hidden={Boolean(selectedProject)}
+        onNavigate={navigateFromAssistant}
       />
     </div>
   );

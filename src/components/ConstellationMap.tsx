@@ -6,6 +6,7 @@ import type { ConstellationNode, Lang } from '../data/profile';
 
 interface ConstellationMapProps {
   lang: Lang;
+  focusId?: string | null;
 }
 
 const SkillGroupGrid: React.FC<{
@@ -42,8 +43,14 @@ const SkillGroupGrid: React.FC<{
   </div>
 );
 
-export const ConstellationMap: React.FC<ConstellationMapProps> = ({ lang }) => {
+export const ConstellationMap: React.FC<ConstellationMapProps> = ({ lang, focusId }) => {
   const [activeId, setActiveId] = useState<string>('automation');
+
+  React.useEffect(() => {
+    if (focusId && CONSTELLATIONS.some((n) => n.id === focusId)) {
+      setActiveId(focusId);
+    }
+  }, [focusId]);
   const active = CONSTELLATIONS.find((n) => n.id === activeId) || CONSTELLATIONS[0];
   const connectedIds = new Set(active.connections);
   const copy = UI_COPY[lang].skills;

@@ -1,0 +1,29 @@
+name = "tanya-agung"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+GEMINI_MODEL = "gemini-2.5-flash"
+# Global Gemini calls per UTC day. Cached answers do not count.
+GEMINI_DAILY_CAP = "200"
+# How long a normalized question+sources answer stays in the Cache API.
+ANSWER_CACHE_TTL_SECONDS = "86400"
+
+# Per-IP limit: 12 requests / 60s in each Cloudflare location.
+# Uses the Workers Rate Limiting binding (no KV namespace to provision).
+[[ratelimits]]
+name = "ASK_RATE_LIMITER"
+namespace_id = "2101"
+
+  [ratelimits.simple]
+  limit = 12
+  period = 60
+
+# Create with:
+#   npx wrangler kv namespace create TANYA_KV
+#   npx wrangler kv namespace create TANYA_KV --preview
+# Then paste the returned ids below before deploy.
+[[kv_namespaces]]
+binding = "TANYA_KV"
+id = "9514a4dce5264bcfa026383b3b8be21e"
+preview_id = "0e35eca5ac7e4507a4d11c0ad41ad0b4"
