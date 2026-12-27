@@ -25,6 +25,7 @@ export const TANYA_COPY = {
     loading: 'Memuat indeks portofolio…',
     loadError: 'Indeks belum dapat dimuat. Coba lagi, atau buka bagian Kontak.',
     inputLabel: 'Pertanyaan untuk Tanya Agung',
+    thinking: 'Menyusun jawaban dari sumber yang cocok…',
   },
   en: {
     fab: 'Ask Agung',
@@ -52,5 +53,6 @@ export const TANYA_COPY = {
     loading: 'Loading the portfolio index…',
     loadError: 'The index could not be loaded. Try again, or open the Contact section.',
     inputLabel: 'Question for Ask Agung',
+    thinking: 'Writing an answer from the matching sources…',
   },
 } as const;

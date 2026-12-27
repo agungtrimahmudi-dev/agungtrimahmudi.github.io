@@ -53,11 +53,18 @@ export interface SourceRef {
   label: string;
 }
 
+export interface RetrievedPassage {
+  title: string;
+  url: string;
+  text: string;
+}
+
 export interface AnswerResult {
   declined: boolean;
   lang: Lang;
   text: string;
   sources: SourceRef[];
+  passages: RetrievedPassage[];
   contact: {
     email: string;
     whatsapp: string;

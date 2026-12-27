@@ -4,6 +4,7 @@ import type {
   KnowledgeIndex,
   Lang,
   ListGroup,
+  RetrievedPassage,
   SourceRef,
 } from './types';
 
@@ -227,6 +228,28 @@ function pickSnippet(text: string, query: string, maxSentences = 2): string {
   return chosen.join(' ');
 }
 
+function absoluteSourceUrl(href: string): string {
+  if (/^https?:/i.test(href)) return href;
+  const hash = href.startsWith('#') ? href : `#${href}`;
+  return `https://agungtrimahmudi.site/${hash}`;
+}
+
+function passagesFromChunks(chunks: KnowledgeChunk[], lang: Lang): RetrievedPassage[] {
+  const seen = new Set<string>();
+  const out: RetrievedPassage[] = [];
+  for (const chunk of chunks) {
+    if (seen.has(chunk.href)) continue;
+    seen.add(chunk.href);
+    out.push({
+      title: chunk.sourceLabel[lang] || chunk.title[lang],
+      url: absoluteSourceUrl(chunk.href),
+      text: (chunk.lead[lang] || chunk.text[lang]).slice(0, 1200),
+    });
+    if (out.length >= 8) break;
+  }
+  return out;
+}
+
 function uniqueSources(chunks: KnowledgeChunk[], lang: Lang): SourceRef[] {
   const seen = new Set<string>();
   const out: SourceRef[] = [];
@@ -248,6 +271,7 @@ function decline(lang: Lang): AnswerResult {
     lang,
     text,
     sources: [{ href: '#contact', label: lang === 'en' ? 'Contact' : 'Kontak' }],
+    passages: [],
     contact: CONTACT,
   };
 }
@@ -367,6 +391,7 @@ export function answerQuestion(index: KnowledgeIndex, query: string, uiLang: Lan
       lang,
       text: contact.lead[lang],
       sources: uniqueSources([contact], lang),
+      passages: passagesFromChunks([contact], lang),
       contact: CONTACT,
     };
   }
@@ -400,6 +425,7 @@ export function answerQuestion(index: KnowledgeIndex, query: string, uiLang: Lan
         (lang === 'en' ? 'Based on the portfolio and GitHub sources:\n\n' : 'Berdasarkan portofolio dan sumber GitHub:\n\n') +
         body,
       sources: uniqueSources(used, lang),
+      passages: passagesFromChunks(used, lang),
       contact: CONTACT,
     };
   }
@@ -448,7 +474,14 @@ export function answerQuestion(index: KnowledgeIndex, query: string, uiLang: Lan
         };
         const intro = intros[intentHit.group]?.[lang] ?? (lang === 'en' ? 'From the portfolio:' : 'Menurut portofolio:');
         const listed = listAnswer(lang, intro, items);
-        return { declined: false, lang, text: listed.text, sources: listed.sources, contact: CONTACT };
+        return {
+          declined: false,
+          lang,
+          text: listed.text,
+          sources: listed.sources,
+          passages: passagesFromChunks(items, lang),
+          contact: CONTACT,
+        };
       }
     }
   }
@@ -486,6 +519,7 @@ export function answerQuestion(index: KnowledgeIndex, query: string, uiLang: Lan
     lang,
     text: `${preface}\n\n${blocks.join('\n\n')}`,
     sources: uniqueSources(topChunks, lang),
+    passages: passagesFromChunks(topChunks, lang),
     contact: CONTACT,
   };
 }

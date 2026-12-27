@@ -1,5 +1,7 @@
 import React, { useEffect, useId, useRef, useState } from 'react';
 import { PaperPlaneTilt, X } from '@phosphor-icons/react';
+import { requestGeneratedAnswer, resolveAskApiUrl, resolveTanyaConfig } from '../tanya/api';
+import { ensureTurnstile } from '../tanya/turnstile';
 import { answerQuestion } from '../tanya/engine';
 import { TANYA_COPY } from '../tanya/copy';
 import type { AnswerResult, KnowledgeIndex, Lang } from '../tanya/types';
@@ -16,6 +18,7 @@ interface ChatMessage {
   role: 'user' | 'assistant';
   text: string;
   result?: AnswerResult;
+  pending?: boolean;
 }
 
 let indexPromise: Promise<KnowledgeIndex> | null = null;
@@ -36,10 +39,12 @@ export const TanyaAgung: React.FC<TanyaAgungProps> = ({ lang, open, onClose, onN
   const panelRef = useRef<HTMLDivElement>(null);
   const inputRef = useRef<HTMLInputElement>(null);
   const listRef = useRef<HTMLDivElement>(null);
+  const turnstileRef = useRef<HTMLDivElement>(null);
   const [index, setIndex] = useState<KnowledgeIndex | null>(null);
   const [loadError, setLoadError] = useState(false);
   const [draft, setDraft] = useState('');
   const [messages, setMessages] = useState<ChatMessage[]>([]);
+  const [asking, setAsking] = useState(false);
 
   useEffect(() => {
     if (!open) return;
@@ -63,6 +68,22 @@ export const TanyaAgung: React.FC<TanyaAgungProps> = ({ lang, open, onClose, onN
     if (!open || !index) return;
     inputRef.current?.focus();
   }, [open, index]);
+
+  useEffect(() => {
+    if (!open) return;
+    let cancelled = false;
+    resolveTanyaConfig()
+      .then(async (config) => {
+        if (cancelled || !config.turnstileSiteKey || !turnstileRef.current) return;
+        await ensureTurnstile(config.turnstileSiteKey, turnstileRef.current);
+      })
+      .catch(() => {
+        // Turnstile is optional; retrieval answers still work.
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [open]);
 
   useEffect(() => {
     if (!open) return;
@@ -103,16 +124,57 @@ export const TanyaAgung: React.FC<TanyaAgungProps> = ({ lang, open, onClose, onN
     listRef.current?.scrollTo({ top: listRef.current.scrollHeight, behavior: 'smooth' });
   }, [messages, open]);
 
-  const ask = (raw: string) => {
+  const ask = async (raw: string) => {
     const q = raw.trim();
-    if (!q || !index) return;
+    if (!q || !index || asking) return;
     const result = answerQuestion(index, q, lang);
+    const apiUrl = result.declined ? '' : await resolveAskApiUrl();
+    if (!apiUrl) {
+      setMessages((prev) => [
+        ...prev,
+        { id: `u-${Date.now()}`, role: 'user', text: q },
+        { id: `a-${Date.now()}`, role: 'assistant', text: result.text, result },
+      ]);
+      setDraft('');
+      return;
+    }
+
+    const pendingId = `a-${Date.now()}`;
+    setDraft('');
+    setAsking(true);
     setMessages((prev) => [
       ...prev,
       { id: `u-${Date.now()}`, role: 'user', text: q },
-      { id: `a-${Date.now()}`, role: 'assistant', text: result.text, result },
+      { id: pendingId, role: 'assistant', text: copy.thinking, pending: true },
     ]);
-    setDraft('');
+
+    let finalResult = result;
+    try {
+      const config = await resolveTanyaConfig();
+      const generated = await requestGeneratedAnswer(
+        apiUrl,
+        q,
+        result.lang,
+        result.passages,
+        config.turnstileSiteKey,
+      );
+      if (generated?.answer) {
+        finalResult = {
+          ...result,
+          text: generated.answer,
+          declined: generated.declined ?? result.declined,
+        };
+      }
+    } finally {
+      setMessages((prev) =>
+        prev.map((msg) =>
+          msg.id === pendingId
+            ? { id: pendingId, role: 'assistant', text: finalResult.text, result: finalResult }
+            : msg,
+        ),
+      );
+      setAsking(false);
+    }
   };
 
   if (!open) return null;
@@ -159,7 +221,7 @@ export const TanyaAgung: React.FC<TanyaAgungProps> = ({ lang, open, onClose, onN
             className={`tanya-bubble ${msg.role === 'user' ? 'tanya-bubble-user' : 'tanya-bubble-bot'}`}
           >
             <p className="tanya-role">{msg.role === 'user' ? copy.you : copy.assistant}</p>
-            <p className="whitespace-pre-wrap">{msg.text}</p>
+            <p className={`whitespace-pre-wrap ${msg.pending ? 'tanya-thinking' : ''}`}>{msg.text}</p>
             {msg.result && msg.result.sources.length > 0 && (
               <div className="tanya-sources">
                 <span className="font-tech text-[10px] uppercase tracking-[0.14em] text-[#B9C4DA]">
@@ -219,8 +281,8 @@ export const TanyaAgung: React.FC<TanyaAgungProps> = ({ lang, open, onClose, onN
               key={q}
               type="button"
               className="tanya-chip"
-              disabled={!index}
-              onClick={() => ask(q)}
+              disabled={!index || asking}
+              onClick={() => void ask(q)}
             >
               {q}
             </button>
@@ -228,11 +290,13 @@ export const TanyaAgung: React.FC<TanyaAgungProps> = ({ lang, open, onClose, onN
         </div>
       </div>
 
+      <div ref={turnstileRef} className="tanya-turnstile" aria-hidden="true" />
+
       <form
         className="tanya-form"
         onSubmit={(e) => {
           e.preventDefault();
-          ask(draft);
+          void ask(draft);
         }}
       >
         <label className="sr-only" htmlFor="tanya-agung-input">
@@ -245,9 +309,9 @@ export const TanyaAgung: React.FC<TanyaAgungProps> = ({ lang, open, onClose, onN
           onChange={(e) => setDraft(e.target.value)}
           placeholder={copy.placeholder}
           autoComplete="off"
-          disabled={!index}
+          disabled={!index || asking}
         />
-        <button type="submit" className="btn-accent tanya-send" disabled={!index || !draft.trim()}>
+        <button type="submit" className="btn-accent tanya-send" disabled={!index || asking || !draft.trim()}>
           <PaperPlaneTilt weight="duotone" className="h-4 w-4" />
           <span>{copy.send}</span>
         </button>
