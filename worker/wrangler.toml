@@ -25,5 +25,5 @@ namespace_id = "2101"
 # Then paste the returned ids below before deploy.
 [[kv_namespaces]]
 binding = "TANYA_KV"
-id = "REPLACE_WITH_KV_NAMESPACE_ID"
-preview_id = "REPLACE_WITH_KV_PREVIEW_ID"
+id = "9514a4dce5264bcfa026383b3b8be21e"
+preview_id = "0e35eca5ac7e4507a4d11c0ad41ad0b4"

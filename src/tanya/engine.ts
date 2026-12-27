@@ -348,6 +348,17 @@ function focusedProject(index: KnowledgeIndex, query: string): KnowledgeChunk | 
   return hits.length === 1 ? hits[0] : null;
 }
 
+/** General profile passages so the AI can still answer when local search finds nothing. */
+export function profilePassages(index: KnowledgeIndex, lang: Lang): RetrievedPassage[] {
+  const order: KnowledgeChunk['kind'][] = ['profile', 'about', 'experience', 'project', 'skill', 'contact'];
+  const picked: KnowledgeChunk[] = [];
+  for (const kind of order) {
+    const chunk = index.chunks.find((c) => c.kind === kind && !picked.includes(c));
+    if (chunk) picked.push(chunk);
+  }
+  return passagesFromChunks(picked, lang);
+}
+
 export function answerQuestion(index: KnowledgeIndex, query: string, uiLang: Lang = 'id'): AnswerResult {
   const trimmed = query.trim();
   const detected = detectLang(trimmed);

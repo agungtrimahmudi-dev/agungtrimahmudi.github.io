@@ -51,7 +51,8 @@ async function callGemini(env: Env, system: string, user: string): Promise<strin
       contents: [{ role: 'user', parts: [{ text: user }] }],
       generationConfig: {
         temperature: 0.2,
-        maxOutputTokens: 512,
+        maxOutputTokens: 800,
+        thinkingConfig: { thinkingBudget: 0 },
       },
     }),
   });

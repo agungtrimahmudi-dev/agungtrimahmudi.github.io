@@ -2,7 +2,7 @@ import React, { useEffect, useId, useRef, useState } from 'react';
 import { PaperPlaneTilt, X } from '@phosphor-icons/react';
 import { requestGeneratedAnswer, resolveAskApiUrl, resolveTanyaConfig } from '../tanya/api';
 import { ensureTurnstile } from '../tanya/turnstile';
-import { answerQuestion } from '../tanya/engine';
+import { answerQuestion, profilePassages } from '../tanya/engine';
 import { TANYA_COPY } from '../tanya/copy';
 import type { AnswerResult, KnowledgeIndex, Lang } from '../tanya/types';
 
@@ -128,7 +128,7 @@ export const TanyaAgung: React.FC<TanyaAgungProps> = ({ lang, open, onClose, onN
     const q = raw.trim();
     if (!q || !index || asking) return;
     const result = answerQuestion(index, q, lang);
-    const apiUrl = result.declined ? '' : await resolveAskApiUrl();
+    const apiUrl = await resolveAskApiUrl();
     if (!apiUrl) {
       setMessages((prev) => [
         ...prev,
@@ -155,7 +155,7 @@ export const TanyaAgung: React.FC<TanyaAgungProps> = ({ lang, open, onClose, onN
         apiUrl,
         q,
         result.lang,
-        result.passages,
+        result.passages.length > 0 ? result.passages : profilePassages(index, result.lang),
         config.turnstileSiteKey,
       );
       if (generated?.answer) {

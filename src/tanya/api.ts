@@ -12,7 +12,7 @@ export interface TanyaClientConfig {
 }
 
 const CONFIG_URL = '/tanya-agung/config.json';
-const ASK_TIMEOUT_MS = 12_000;
+const ASK_TIMEOUT_MS = 25_000;
 
 let cachedConfig: TanyaClientConfig | undefined;
 
