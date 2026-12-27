@@ -1,8 +1,7 @@
 # Portfolio — Agung Tri Mahmudi
 
-Source for [agungtrimahmudi.site](https://agungtrimahmudi.site): a static page
-showcasing automation and AI projects, bilingual in Indonesian and English.
-Hand-written CSS and vanilla JS, no framework and no build step.
+Source for [agungtrimahmudi.site](https://agungtrimahmudi.site): a React + Vite
+portfolio showcasing automation and AI projects, bilingual in Indonesian and English.
 
 ## Structure
 
@@ -35,9 +34,59 @@ to GitHub rather than rendering empty.
 
 ## Running locally
 
-Open `index.html` directly in a browser — no server or build step needed. A
-local server (`python -m http.server`) is only useful for checking the GitHub
-API call under a real origin.
+```bash
+npm install
+npm run dev
+```
+
+Production build: `npm run build`, then `npm run preview`. The GitHub API call
+for the repository list needs a real origin (`localhost` or the deployed site).
+
+## Tanya Agung (asisten portofolio)
+
+Widget chat kecil di pojok kanan bawah. UI default Bahasa Indonesia; pertanyaan
+bahasa Inggris juga dijawab. Asisten **tidak memakai model bahasa** dan tidak
+mengirim kunci API ke browser: ia mencari di indeks yang dibangun dari
+`src/data/profile.ts` (studi kasus, pengalaman, keahlian, sertifikasi, kontak)
+serta repositori publik GitHub `agungtrimahmudi-dev`, lalu menyusun jawaban dari
+cuplikan sumber tersebut. Setiap jawaban menautkan bagian situs, studi kasus,
+atau berkas GitHub asalnya. Jika pertanyaan di luar konten itu, asisten menolak
+secara eksplisit dan mengarahkan ke opsi kontak.
+
+### Isi indeks GitHub
+
+Skrip `scripts/github-knowledge.ts` mengambil, saat build:
+
+- daftar repo publik akun tersebut
+- deskripsi, topics, dan bahasa utama
+- `README.md`
+- `docs/*.md` yang murah diambil (maks. 6 berkas per repo, dipotong)
+
+Hanya repo publik. Fork dan repo terarsip dilewati, kecuali namanya termasuk
+studi kasus unggulan di situs. README dan dokumen dipotong per bagian agar
+`public/tanya-agung/index.json` tetap ringan untuk dimuat di browser. Jawaban
+dari repo menautkan ke halaman repo atau berkas di GitHub.
+
+Pengambilan memakai API publik tanpa token di browser. Di CI, `GITHUB_TOKEN`
+opsional hanya untuk menaikkan batas rate limit.
+
+### Membangun ulang indeks
+
+```bash
+npm run build:knowledge
+```
+
+`npm run build` dan `npm run dev` sudah menjalankan langkah itu. Cek cepat
+jawaban contoh: `npm run test:tanya`. Widget dan mesin pencari dimuat malas
+saat pengunjung membuka asisten, jadi tidak menambah beban awal halaman.
+
+Workflow `.github/workflows/rebuild-tanya-index.yml` membangun ulang indeks
+setiap Senin, saat dipicu manual (`workflow_dispatch`), atau saat sumber
+pengetahuan berubah di `master`, lalu commit `public/tanya-agung/index.json`
+jika isinya berubah. Repo baru ikut masuk pada rebuild berikutnya.
+
+Situs tetap statis di GitHub Pages; tidak ada lapisan LLM opsional yang perlu
+diaktifkan.
 
 ## Deploying
 

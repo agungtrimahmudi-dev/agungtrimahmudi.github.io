@@ -4,8 +4,10 @@
   "version": "2.0.0",
   "type": "module",
   "scripts": {
-    "dev": "vite",
-    "build": "tsc -b && vite build",
+    "dev": "npm run build:knowledge && vite",
+    "build:knowledge": "node --experimental-strip-types scripts/build-knowledge.ts",
+    "test:tanya": "npm run build:knowledge && node --experimental-strip-types scripts/test-tanya.ts",
+    "build": "npm run build:knowledge && tsc -b && vite build",
     "preview": "vite preview"
   },
   "dependencies": {
