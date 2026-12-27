@@ -233,7 +233,7 @@ export function App() {
 
   return (
     <div ref={rootRef} className="relative min-h-screen text-[#F4F8FF]">
-      {/* Unified atmospheric scene stage (Flow MP4 on desktop, crisp JPG on mobile) */}
+      {/* Unified atmospheric scene stage (Flow MP4 by default; animated WebP only if playback is blocked) */}
       <SceneStage reducedMotion={reducedMotion} layoutKey={`${filter}-${lang}`} />
 
       {/* Clean Minimal Navigation */}
